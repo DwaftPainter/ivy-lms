@@ -150,14 +150,14 @@ export function LessonAssignmentsPanel({
                                             {assignment.isPublished ? (
                                                 <Badge
                                                     variant="outline"
-                                                    className="text-xs bg-green-100 text-green-700"
+                                                    className="text-xs bg-green-100 text-green-700 border-green-200 dark:bg-green-950/60 dark:text-green-300 dark:border-green-900"
                                                 >
                                                     Published
                                                 </Badge>
                                             ) : (
                                                 <Badge
                                                     variant="outline"
-                                                    className="text-xs bg-amber-100 text-amber-700"
+                                                    className="text-xs bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-900"
                                                 >
                                                     Draft
                                                 </Badge>

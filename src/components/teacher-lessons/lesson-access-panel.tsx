@@ -96,7 +96,7 @@ export function LessonAccessPanel({
                             className={`p-4 border rounded-lg ${sessionStatus === "COMPLETED" ? "border-primary bg-primary/5" : ""}`}
                         >
                             <div className="flex items-center gap-2 mb-2">
-                                <CheckCircle2 className="w-4 h-4 text-gray-500" />
+                                <CheckCircle2 className="w-4 h-4 text-muted-foreground" />
                                 <span className="font-medium">Completed</span>
                                 {sessionStatus === "COMPLETED" && (
                                     <Badge variant="outline" className="ml-auto text-xs">

@@ -115,9 +115,9 @@ export function getSessionStatusLabel(status: SessionStatus): string {
  */
 export function getSessionStatusColor(status: SessionStatus): string {
     const colors: Record<SessionStatus, string> = {
-        UPCOMING: "bg-slate-100 text-slate-700 border-slate-200",
-        ONGOING: "bg-emerald-100 text-emerald-700 border-emerald-200",
-        COMPLETED: "bg-gray-100 text-gray-700 border-gray-200"
+        UPCOMING: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-900/60 dark:text-slate-300 dark:border-slate-700",
+        ONGOING: "bg-emerald-100 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-900",
+        COMPLETED: "bg-muted text-muted-foreground border-border"
     };
     return colors[status];
 }
