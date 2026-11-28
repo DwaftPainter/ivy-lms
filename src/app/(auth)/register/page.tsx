@@ -48,7 +48,7 @@ const Register = () => {
                     <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Create your account</h1>
                     <p className="text-sm text-muted-foreground">
                         Already have an account?{" "}
-                        <Link href="/login" className="rounded-sm font-medium text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                        <Link href="/login" className="rounded-sm font-medium text-primary dark:text-red-400 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
                             Sign in
                         </Link>
                     </p>

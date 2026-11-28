@@ -194,7 +194,7 @@ export function ListeningQuestion({
         <Card className="border-border">
             <CardHeader className="pb-3">
                 <CardTitle className="text-lg font-medium leading-relaxed">
-                    <span className="text-primary font-semibold mr-2">
+                    <span className="text-primary dark:text-red-400 font-semibold mr-2">
                         {questionNumber}.
                     </span>
                     {question.prompt}

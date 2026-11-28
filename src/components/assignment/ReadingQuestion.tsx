@@ -136,7 +136,7 @@ export function ReadingQuestion({ question, answer, onAnswerChange, questionNumb
                 <div className="flex items-start justify-between gap-4">
                     <div className="flex-1">
                         <CardTitle className="text-lg font-medium leading-relaxed">
-                            <span className="text-primary font-semibold mr-2">
+                            <span className="text-primary dark:text-red-400 font-semibold mr-2">
                                 {questionNumber}.
                             </span>
                             {question.prompt}

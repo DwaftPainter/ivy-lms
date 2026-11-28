@@ -35,15 +35,15 @@ export function AICorrectionsModal({
     const getTypeColor = (type: AICorrection["type"]) => {
         switch (type) {
             case "grammar":
-                return "bg-red-100 text-red-700 border-red-200";
+                return "bg-red-100 text-red-700 border-red-200 dark:bg-red-950/60 dark:text-red-300 dark:border-red-900";
             case "vocabulary":
-                return "bg-blue-100 text-blue-700 border-blue-200";
+                return "bg-blue-100 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-900";
             case "spelling":
-                return "bg-yellow-100 text-yellow-700 border-yellow-200";
+                return "bg-yellow-100 text-yellow-700 border-yellow-200 dark:bg-yellow-950/60 dark:text-yellow-300 dark:border-yellow-900";
             case "structure":
-                return "bg-purple-100 text-purple-700 border-purple-200";
+                return "bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-900";
             default:
-                return "bg-gray-100 text-gray-700 border-gray-200";
+                return "bg-muted text-muted-foreground border-border";
         }
     };
 
@@ -80,10 +80,11 @@ export function AICorrectionsModal({
                     <div
                         key={index}
                         className={cn(
-                            "p-4 rounded-lg border-l-4 cursor-pointer transition-all",
-                            getTypeColor(correction.type)
-                                .replace("bg-", "bg-opacity-20 ")
-                                .replace("text-", "border-"),
+                            "p-4 rounded-lg border border-border border-l-4 bg-card cursor-pointer transition-all",
+                            correction.type === "grammar" && "border-l-destructive",
+                            correction.type === "vocabulary" && "border-l-blue-500",
+                            correction.type === "spelling" && "border-l-amber-500",
+                            correction.type === "structure" && "border-l-purple-500",
                             selectedCorrection === index
                                 ? "ring-2 ring-primary bg-primary/5"
                                 : "hover:bg-muted/50"
@@ -98,8 +99,8 @@ export function AICorrectionsModal({
                         <div className="mt-3 space-y-2">
                             <div className="flex items-center gap-2 flex-wrap">
                                 <span className="text-destructive line-through">{correction.original}</span>
-                                <span className="text-green-600">→</span>
-                                <span className="text-green-600 font-medium">{correction.corrected}</span>
+                                <span className="text-green-600 dark:text-green-400">→</span>
+                                <span className="text-green-600 dark:text-green-400 font-medium">{correction.corrected}</span>
                             </div>
                             {selectedCorrection === index && (
                                 <p className="text-sm text-muted-foreground mt-2 animate-in fade-in">
@@ -119,13 +120,13 @@ export function AICorrectionsModal({
                 <DialogHeader className="px-6 py-4 border-b shrink-0">
                     <div className="flex items-center justify-between">
                         <DialogTitle className="flex items-center gap-2 text-xl">
-                            <Sparkles className="size-5 text-primary" />
+                            <Sparkles className="size-5 text-primary dark:text-red-400" />
                             AI Grading History
                         </DialogTitle>
                         <div className="flex items-center gap-3">
                             <div className="text-right">
                                 <p className="text-sm text-muted-foreground">AI Score</p>
-                                <p className="text-2xl font-bold text-primary">
+                                <p className="text-2xl font-bold text-primary dark:text-red-400">
                                     {aiGrading?.score ? aiGrading.score.toFixed(1) : "-"}
                                 </p>
                             </div>
@@ -185,8 +186,8 @@ export function AICorrectionsModal({
                                     </div>
 
                                     {isFeedbackExpanded && aiGrading?.feedback && (
-                                        <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                                            <p className="text-sm text-green-800 leading-relaxed">
+                                        <div className="bg-green-50 border border-green-200 dark:bg-green-950/50 dark:border-green-900 rounded-lg p-4">
+                                            <p className="text-sm text-green-800 dark:text-green-200 leading-relaxed">
                                                 {aiGrading.feedback}
                                             </p>
                                         </div>

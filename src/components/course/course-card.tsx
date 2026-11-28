@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +14,7 @@ export function CourseCard({ course }: { course: EnrolledCourse }) {
     return (
         <Card className="h-full gap-4 p-4">
             <div className="flex gap-3">
-                <div className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-md bg-primary/10 text-primary">
+                <div className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-md bg-primary/10 text-primary dark:text-red-400">
                     {course.thumbnailUrl ? (
                         <Image src={course.thumbnailUrl} alt="" fill sizes="48px" className="object-cover" />
                     ) : (
@@ -52,7 +52,7 @@ export function CourseCard({ course }: { course: EnrolledCourse }) {
                 <Link
                     href={`/courses/${encodeURIComponent(course.courseId)}`}
                     aria-label={`View course: ${course.title}`}
-                    className="inline-flex min-h-8 items-center gap-1.5 rounded-sm text-sm font-medium text-primary hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    className="inline-flex min-h-8 items-center gap-1.5 rounded-sm text-sm font-medium text-primary dark:text-red-400 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
                     View course <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
