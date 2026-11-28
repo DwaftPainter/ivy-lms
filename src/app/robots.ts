@@ -14,6 +14,7 @@ export default function robots(): MetadataRoute.Robots {
                 "/teacher/",
                 "/dashboard/",
                 "/courses/",
+                "/schedule/",
                 "/extension/",
                 "/lessons/",
                 "/settings/",

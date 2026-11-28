@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { apiFetch, getErrorMessage } from "@/lib/api-fetch";
-import { AttendanceStatus } from "@/generated/prisma/enums";
+import { AttendanceStatus, IeltsSkill } from "@/generated/prisma/enums";
 
 export interface LessonResource {
     id: string;
@@ -12,16 +12,20 @@ export interface ClassItem {
     id: string;
     title: string;
     course: string;
+    skill?: IeltsSkill;
     date: string;
     fullDate?: string;
     day: string;
     time: string;
+    duration?: number;
     instructor: string;
     description: string | null;
-    materials: LessonResource[];
+    meetingUrl?: string | null;
+    sessionType?: string;
+    materials?: LessonResource[];
     attendanceId: string;
     attendanceStatus: AttendanceStatus;
-    assignmentStatus: string;
+    assignmentStatus: string | null;
 }
 
 interface ClassState {
