@@ -159,7 +159,7 @@ export function WritingQuestion({
                             </div>
                         ) : hasAIGrading ? (
                             <div className="space-y-3">
-                                <div className="flex items-center gap-2 text-green-600">
+                                <div className="flex items-center gap-2 text-green-600 dark:text-green-400">
                                     <CheckCircle2 className="size-5" aria-hidden="true" />
                                     <span>Grading completed</span>
                                 </div>

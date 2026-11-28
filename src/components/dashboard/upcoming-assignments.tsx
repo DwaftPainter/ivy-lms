@@ -56,7 +56,7 @@ export function NextAssignment({
                     </h2>
                     <Link
                         href="/assignments"
-                        className="inline-flex min-h-8 items-center rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                        className="inline-flex min-h-8 items-center rounded-sm text-sm font-medium text-primary dark:text-red-400 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                     >
                         All assignments
                     </Link>
@@ -84,7 +84,7 @@ export function NextAssignment({
                             </p>
                             <div className="mt-3 flex flex-wrap items-center gap-2">
                                 <Badge variant="secondary">{getSkillLabel(assignment.skill)}</Badge>
-                                <p className="text-sm font-medium text-primary"><Deadline item={item} /></p>
+                                <p className="text-sm font-medium text-primary dark:text-red-400"><Deadline item={item} /></p>
                             </div>
                         </div>
                         <div className="mt-auto">
@@ -130,7 +130,7 @@ export function UpcomingAssignments({ items }: { items: DashboardAssignment[] })
                                         <p className="text-sm font-semibold">{assignment.title}</p>
                                         <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
                                             <Badge variant="secondary">{getSkillLabel(assignment.skill)}</Badge>
-                                            <p id={`dashboard-deadline-${assignment.id}`} className={item.overdue ? "text-xs font-medium text-primary" : "text-xs text-muted-foreground"}>
+                                            <p id={`dashboard-deadline-${assignment.id}`} className={item.overdue ? "text-xs font-medium text-primary dark:text-red-400" : "text-xs text-muted-foreground"}>
                                                 <Deadline item={item} />
                                                 {assignment.submission && (
                                                     <span className="ml-1.5 text-muted-foreground"> In progress</span>

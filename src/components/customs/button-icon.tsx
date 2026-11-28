@@ -42,19 +42,19 @@ const ButtonIcon: React.FC<ButtonIconProps> = ({
       transition-all duration-150
     `,
         secondary: `
-      bg-gray-200
-      text-gray-800
-      hover:bg-gray-300
-      active:bg-gray-400 active:scale-95
-      focus:ring-1 focus:ring-offset-2 focus:ring-gray-400/40
+      bg-secondary
+      text-secondary-foreground
+      hover:bg-accent
+      active:bg-accent/80 active:scale-95
+      focus:ring-1 focus:ring-offset-2 focus:ring-ring/40
       transition-all duration-150
     `,
         ghost: `
       bg-transparent
-      text-gray-700
-      hover:bg-gray-100
-      active:bg-gray-200 active:scale-95
-      focus:ring-1 focus:ring-offset-2 focus:ring-gray-300/40
+      text-foreground
+      hover:bg-muted
+      active:bg-accent active:scale-95
+      focus:ring-1 focus:ring-offset-2 focus:ring-ring/40
       transition-all duration-150
     `
     };

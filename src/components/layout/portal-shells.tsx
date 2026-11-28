@@ -28,6 +28,7 @@ import { sidebarNavConfig } from "@/config/student/side-bar-config";
 import { teacherSidebarNavConfig } from "@/config/teacher/side-bar-config";
 import { getSkillLabel } from "@/lib/ielts-badges";
 import { Spinner } from "@/components/ui/spinner";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useAssignmentSessionStore } from "@/store/assignment-session.store";
 import { useAuthStore } from "@/store/auth.store";
 
@@ -44,7 +45,10 @@ export function AuthLayoutShell({ children }: { children: React.ReactNode }) {
     return (
         <main className="flex min-h-dvh justify-center bg-muted/60 px-4 py-4 sm:px-8 sm:py-8">
             <div className="my-auto grid w-full max-w-5xl min-w-0 rounded-xl border bg-card text-card-foreground lg:grid-cols-[1.1fr_1fr]">
-                <div className="flex min-w-0 items-center justify-center px-5 py-8 sm:px-10 sm:py-12">
+                <div className="relative flex min-w-0 items-center justify-center px-5 py-8 sm:px-10 sm:py-12">
+                    <div className="absolute right-4 top-4">
+                        <ThemeToggle />
+                    </div>
                     <div className="w-full max-w-[26rem] min-w-0">
                         <div className="mb-6 flex items-center gap-3 lg:hidden">
                             <Image src="/IVY_IELTS_Logo.svg" alt="" width={36} height={36} className="rounded-sm" />
@@ -206,6 +210,7 @@ export function AssignmentExamLayoutShell({ children }: { children: React.ReactN
                         </div>
 
                         <div className="flex shrink-0 flex-wrap items-center gap-1.5 sm:gap-2">
+                            <ThemeToggle variant="header-brand" />
                             <Button
                                 variant="ghost"
                                 size="icon"
@@ -248,7 +253,7 @@ export function AssignmentExamLayoutShell({ children }: { children: React.ReactN
                             </DropdownMenu>
 
                             {isSubmitted ? (
-                                <Badge className="border-green-300 bg-green-100 px-3 py-1 text-green-700">
+                                <Badge className="border-green-300 bg-green-100 px-3 py-1 text-green-700 dark:border-green-800 dark:bg-green-950 dark:text-green-300">
                                     <CheckCircle2 className="mr-1 size-4" aria-hidden="true" />
                                     Submitted
                                 </Badge>
@@ -258,7 +263,7 @@ export function AssignmentExamLayoutShell({ children }: { children: React.ReactN
                                     size="sm"
                                     onClick={() => setFinishDialogOpen(true)}
                                     disabled={!hasAnswers || isSubmitting}
-                                    className="bg-white font-medium text-primary hover:bg-white/90"
+                                    className="bg-background font-medium text-primary hover:bg-background/90 dark:bg-white dark:text-primary dark:hover:bg-white/90"
                                 >
                                     {isSubmitting ? (
                                         <>

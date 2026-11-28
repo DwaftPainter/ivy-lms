@@ -164,7 +164,7 @@ function QuestionPreviewCard({
     return (
         <div className="p-3 bg-background border rounded-lg">
             <div className="flex items-start gap-3">
-                <span className="text-sm font-medium text-primary min-w-[24px]">{index + 1}.</span>
+                <span className="text-sm font-medium text-primary dark:text-red-400 min-w-[24px]">{index + 1}.</span>
                 <div className="flex-1 space-y-2">
                     {question.instructions && (
                         <p className="text-sm text-muted-foreground">{question.instructions}</p>
@@ -182,7 +182,7 @@ function QuestionPreviewCard({
                     )}
 
                     {correctAnswer !== undefined && correctAnswer !== null && (
-                        <p className="text-xs text-green-600">
+                        <p className="text-xs text-green-600 dark:text-green-400">
                             Correct:{" "}
                             {typeof correctAnswer === "string"
                                 ? correctAnswer

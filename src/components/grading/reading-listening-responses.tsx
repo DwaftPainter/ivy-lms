@@ -57,7 +57,7 @@ export function ReadingListeningResponses({
                     return (
                         <div key={ans.questionId || idx} className="p-3 bg-muted/50 rounded-lg border">
                             <div className="flex items-start gap-3">
-                                <span className="text-sm font-medium text-primary min-w-[28px]">
+                                <span className="text-sm font-medium text-primary dark:text-red-400 min-w-[28px]">
                                     {question?.number || idx + 1}.
                                 </span>
                                 <div className="flex-1 min-w-0">
@@ -76,9 +76,9 @@ export function ReadingListeningResponses({
                                             className={cn(
                                                 "text-xs",
                                                 isCorrect === true &&
-                                                    "bg-green-100 text-green-700 border-green-200",
+                                                    "bg-green-100 text-green-700 border-green-200 dark:bg-green-950/60 dark:text-green-300 dark:border-green-900",
                                                 isCorrect === false &&
-                                                    "bg-red-100 text-red-700 border-red-200"
+                                                    "bg-red-100 text-red-700 border-red-200 dark:bg-red-950/60 dark:text-red-300 dark:border-red-900"
                                             )}
                                         >
                                             {isCorrect === true && (
@@ -88,7 +88,7 @@ export function ReadingListeningResponses({
                                             {answerText}
                                         </Badge>
                                         {question?.correctAnswer && isCorrect === false && (
-                                            <span className="text-xs text-green-600">
+                                            <span className="text-xs text-green-600 dark:text-green-400">
                                                 Correct:{" "}
                                                 {Array.isArray(question.correctAnswer)
                                                     ? question.correctAnswer.join(" or ")

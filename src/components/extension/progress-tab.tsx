@@ -29,10 +29,10 @@ export function ProgressTab({ enrolledCourses }: ProgressTabProps) {
                                     <span
                                         className={`text-sm px-2 py-1 rounded ${
                                             course.status === "STUDYING"
-                                                ? "bg-emerald-100 text-emerald-700"
+                                                ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
                                                 : course.status === "DONE"
-                                                  ? "bg-blue-100 text-blue-700"
-                                                  : "bg-amber-100 text-amber-700"
+                                                  ? "bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300"
+                                                  : "bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300"
                                         }`}
                                     >
                                         {course.status}

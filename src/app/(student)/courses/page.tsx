@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect } from "react";
 import { BookOpen } from "lucide-react";
@@ -67,7 +67,7 @@ export default function CoursesPage() {
                             </div>
                         ) : courses.length === 0 ? (
                             <div className="flex items-center gap-3 rounded-xl border bg-card p-5">
-                                <BookOpen className="size-5 shrink-0 text-primary" aria-hidden="true" />
+                                <BookOpen className="size-5 shrink-0 text-primary dark:text-red-400" aria-hidden="true" />
                                 <p className="text-sm font-medium">{empty}</p>
                             </div>
                         ) : (

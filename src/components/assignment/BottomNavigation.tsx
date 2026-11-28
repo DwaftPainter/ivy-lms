@@ -64,7 +64,7 @@ export function BottomNavigation() {
                                     className={cn(
                                         "flex flex-col items-center gap-1 px-2 sm:px-3 py-1 rounded-lg transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                                         isActive
-                                            ? "bg-primary/10 text-primary"
+                                            ? "bg-primary/10 text-primary dark:text-red-400"
                                             : "text-muted-foreground hover:bg-muted"
                                     )}
                                 >

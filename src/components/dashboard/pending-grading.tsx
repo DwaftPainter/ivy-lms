@@ -55,12 +55,12 @@ export function TeacherNeedsGrading({
                         id="teacher-needs-grading-heading"
                         className="flex items-center gap-2 text-sm font-semibold"
                     >
-                        <ClipboardCheck className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                        <ClipboardCheck className="size-4 shrink-0 text-primary dark:text-red-400" aria-hidden="true" />
                         Needs grading
                     </h2>
                     <Link
                         href="/teacher/grading"
-                        className="inline-flex min-h-8 items-center rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                        className="inline-flex min-h-8 items-center rounded-sm text-sm font-medium text-primary dark:text-red-400 underline-offset-4 hover:underline focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                     >
                         All grading
                     </Link>

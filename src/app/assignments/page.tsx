@@ -138,7 +138,7 @@ export default function StudentAssignmentsPage() {
                                 </div>
                                 <Link
                                     href="/dashboard"
-                                    className="inline-flex min-h-8 shrink-0 items-center self-start rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:self-auto"
+                                    className="inline-flex min-h-8 shrink-0 items-center self-start rounded-sm text-sm font-medium text-primary dark:text-red-400 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:self-auto"
                                 >
                                     Back to study plan
                                 </Link>

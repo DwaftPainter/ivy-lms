@@ -124,7 +124,7 @@ function SidebarProvider({
                         } as React.CSSProperties
                     }
                     className={cn(
-                        "group/sidebar-wrapper has-data-[variant=inset]:bg-[rgb(243,243,245)] flex min-h-svh w-full",
+                        "group/sidebar-wrapper has-data-[variant=inset]:bg-[rgb(243,243,245)] dark:has-data-[variant=inset]:bg-black flex min-h-svh w-full",
                         className
                     )}
                     {...props}
@@ -313,7 +313,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"div">) {
             className={cn(
                 "bg-background text-foreground flex w-full min-w-0 flex-1 flex-col min-h-svh",
                 "md:min-h-0 md:h-[calc(100svh-1rem)] md:overflow-hidden",
-                "md:peer-data-[variant=inset]:w-auto md:peer-data-[variant=inset]:mt-2 md:peer-data-[variant=inset]:mr-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:border md:peer-data-[variant=inset]:border-border/80 md:peer-data-[variant=inset]:shadow-[0_1px_3px_rgba(0,0,0,0.04)]",
+                "md:peer-data-[variant=inset]:w-auto md:peer-data-[variant=inset]:mt-2 md:peer-data-[variant=inset]:mr-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:border md:peer-data-[variant=inset]:border-border/80 md:peer-data-[variant=inset]:shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:md:peer-data-[variant=inset]:shadow-none",
                 "md:peer-data-[variant=inset]:peer-data-[collapsible=offcanvas]:peer-data-[state=collapsed]:ml-2",
                 className
             )}
