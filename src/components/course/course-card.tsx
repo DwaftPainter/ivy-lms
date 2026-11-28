@@ -1,131 +1,62 @@
-"use client";
-
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { EnrolledCourse } from "@/store/enrollment.store";
-import { getSkillLabel } from "@/lib/ielts-badges";
-import { BookOpen, Calendar, CheckCircle2, ArrowRight } from "lucide-react";
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, BookOpen } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { getSkillLabel } from "@/lib/ielts-badges";
+import type { EnrolledCourse } from "@/store/enrollment.store";
 
-interface CourseCardProps {
-    course: EnrolledCourse;
-}
-
-export function CourseCard({ course }: CourseCardProps) {
-    const teacherName = course.teacher
-        ? `${course.teacher.firstName || ""} ${course.teacher.lastName || ""}`.trim()
-        : "Unknown Instructor";
-
-    const getProgressColor = (percentage: number) => {
-        if (percentage >= 75) return "bg-emerald-500";
-        if (percentage >= 50) return "bg-blue-500";
-        if (percentage >= 25) return "bg-amber-500";
-        return "bg-primary";
-    };
+export function CourseCard({ course }: { course: EnrolledCourse }) {
+    const teacherName = [course.teacher?.firstName, course.teacher?.lastName].filter(Boolean).join(" ");
+    const { progress } = course;
+    const percentage = Math.min(100, Math.max(0, progress?.completionPercentage ?? 0));
 
     return (
-        <Link href={`/extension`} className="block h-full">
-            <Card className="overflow-hidden border rounded-[16px] hover:shadow-xl hover:shadow-primary/5 hover:border-primary/20 transition-all duration-300 cursor-pointer group h-full flex flex-col">
-                {/* Thumbnail */}
-                <div className="relative h-44 bg-gradient-to-br from-primary/10 via-primary/5 to-background overflow-hidden">
+        <Card className="h-full gap-4 p-4">
+            <div className="flex gap-3">
+                <div className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-md bg-primary/10 text-primary">
                     {course.thumbnailUrl ? (
-                        <Image
-                            src={course.thumbnailUrl}
-                            alt={course.title}
-                            fill
-                            className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
+                        <Image src={course.thumbnailUrl} alt="" fill sizes="48px" className="object-cover" />
                     ) : (
-                        <div className="flex items-center justify-center h-full">
-                            <BookOpen className="w-20 h-20 text-primary/20" />
-                        </div>
-                    )}
-                    {/* Gradient overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
-
-                    {/* Skill Badge */}
-                    <div className="absolute top-4 left-4">
-                        <Badge variant="secondary" className="shadow-sm">
-                            {getSkillLabel(course.skill)}
-                        </Badge>
-                    </div>
-
-                    {/* Completion Badge */}
-                    {course?.progress?.completionPercentage === 100 && (
-                        <div className="absolute top-4 right-4">
-                            <Badge variant="secondary" className="shadow-sm flex items-center gap-1">
-                                <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                                Completed
-                            </Badge>
-                        </div>
+                        <BookOpen className="size-5" aria-hidden="true" />
                     )}
                 </div>
 
-                {/* Content */}
-                <div className="p-5 flex flex-col flex-1">
-                    <h3 className="font-bold text-foreground text-lg mb-1.5 group-hover:text-primary transition-colors line-clamp-2 leading-tight">
-                        {course.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground mb-5 flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/50" />
-                        {teacherName}
+                <div className="min-w-0">
+                    <h2 className="wrap-anywhere text-base leading-snug font-semibold">{course.title}</h2>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <Badge variant="secondary">{getSkillLabel(course.skill)}</Badge>
+                        {teacherName && <p className="wrap-anywhere text-xs text-text-primary">{teacherName}</p>}
+                    </div>
+                </div>
+            </div>
+
+            <div className="mt-auto space-y-2">
+                <div className="flex justify-between gap-2 text-sm">
+                    <span>Progress</span>
+                    <span className="font-medium tabular-nums">{percentage}%</span>
+                </div>
+                <div role="progressbar" aria-label={`Progress for ${course.title}`} aria-valuenow={percentage} className="h-1.5 overflow-hidden rounded-full bg-muted">
+                    <div className="h-full rounded-full bg-primary" style={{ width: `${percentage}%` }} />
+                </div>
+                {progress && (
+                    <p className="text-xs text-text-primary">
+                        {progress.completedSessions}/{progress.totalSessions} sessions
+                        {" · "}
+                        {progress.completedAssignments}/{progress.totalAssignments} assignments
                     </p>
+                )}
+            </div>
 
-                    {/* Progress Stats */}
-                    <div className="space-y-4 mt-auto">
-                        {/* Completion Percentage */}
-                        <div className="space-y-2.5">
-                            <div className="flex justify-between items-center text-sm">
-                                <span className="text-muted-foreground font-medium">Overall Progress</span>
-                                <span className="font-bold text-foreground">
-                                    {course?.progress?.completionPercentage}%
-                                </span>
-                            </div>
-                            <div className="h-2 bg-muted rounded-full overflow-hidden">
-                                <div
-                                    className={`h-full rounded-full transition-all duration-500 ${getProgressColor(course?.progress?.completionPercentage || 0)}`}
-                                    style={{ width: `${course?.progress?.completionPercentage}%` }}
-                                />
-                            </div>
-                        </div>
-
-                        {/* Stats Grid */}
-                        <div className="grid grid-cols-2 gap-3 pt-3 border-t border-border/50">
-                            <div className="flex items-center gap-2.5 text-sm">
-                                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                                    <Calendar className="w-4 h-4 text-primary" />
-                                </div>
-                                <div className="min-w-0">
-                                    <p className="text-xs text-muted-foreground">Sessions</p>
-                                    <p className="font-semibold text-foreground truncate">
-                                        {course?.progress?.completedSessions}/{course?.progress?.totalSessions}
-                                    </p>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-2.5 text-sm">
-                                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                                    <CheckCircle2 className="w-4 h-4 text-primary" />
-                                </div>
-                                <div className="min-w-0">
-                                    <p className="text-xs text-muted-foreground">Assignments</p>
-                                    <p className="font-semibold text-foreground truncate">
-                                        {course?.progress?.completedAssignments}/{course?.progress?.totalAssignments}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Continue Button */}
-                        <div className="pt-2">
-                            <div className="flex items-center justify-between text-sm font-medium text-primary group/btn">
-                                <span>Continue Learning</span>
-                                <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </Card>
-        </Link>
+            <div className="border-t pt-3">
+                <Link
+                    href={`/courses/${encodeURIComponent(course.courseId)}`}
+                    aria-label={`View course: ${course.title}`}
+                    className="inline-flex min-h-8 items-center gap-1.5 rounded-sm text-sm font-medium text-primary hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                >
+                    View course <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+            </div>
+        </Card>
     );
 }
