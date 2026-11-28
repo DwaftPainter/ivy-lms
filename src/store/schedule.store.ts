@@ -5,6 +5,7 @@ export interface ScheduleLesson {
     id: string;
     title: string;
     course: string;
+    courseId: string;
     date: string;
     startTime: string;
     endTime: string;

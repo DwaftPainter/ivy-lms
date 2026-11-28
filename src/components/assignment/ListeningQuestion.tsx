@@ -11,8 +11,9 @@ import { Slider } from "@/components/ui/slider";
 
 import { cn } from "@/lib/utils";
 import { Question } from "@/store/assignment-session.store";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
-import { Headphones, Volume2, Play, Pause } from "lucide-react";
+import { Headphones, Volume2, Play, Pause, RotateCcw } from "lucide-react";
 
 interface ListeningQuestionProps {
     question: Question;
@@ -21,6 +22,7 @@ interface ListeningQuestionProps {
     questionNumber: number;
     audioUrl?: string;
     passage?: string;
+    isSubmitted?: boolean;
 }
 
 export function ListeningQuestion({
@@ -29,7 +31,8 @@ export function ListeningQuestion({
     onAnswerChange,
     questionNumber,
     audioUrl,
-    passage
+    passage,
+    isSubmitted
 }: ListeningQuestionProps) {
     // ================= AUDIO STATE =================
     const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -38,18 +41,34 @@ export function ListeningQuestion({
     const [currentTime, setCurrentTime] = useState(0);
     const [duration, setDuration] = useState(0);
     const [volume, setVolume] = useState(100);
+    const [audioStatus, setAudioStatus] = useState<"loading" | "ready" | "error">("loading");
+    const [audioError, setAudioError] = useState<string | null>(null);
 
     // ================= AUDIO LOGIC =================
-    const togglePlay = () => {
-        if (!audioRef.current) return;
+    const togglePlay = async () => {
+        if (!audioRef.current || audioStatus === "error") return;
 
         if (isPlaying) {
             audioRef.current.pause();
-        } else {
-            audioRef.current.play();
+            setIsPlaying(false);
+            return;
         }
+        try {
+            await audioRef.current.play();
+            setIsPlaying(true);
+            setAudioError(null);
+        } catch {
+            setIsPlaying(false);
+            setAudioStatus("error");
+            setAudioError("Could not play audio. Please retry.");
+        }
+    };
 
-        setIsPlaying(!isPlaying);
+    const handleRetryAudio = () => {
+        if (!audioRef.current) return;
+        setAudioStatus("loading");
+        setAudioError(null);
+        audioRef.current.load();
     };
 
     const handleSeek = (value: number[]) => {
@@ -80,19 +99,32 @@ export function ListeningQuestion({
         if (!audio) return;
 
         const updateTime = () => setCurrentTime(audio.currentTime);
-        const setMeta = () => setDuration(audio.duration);
+        const setMeta = () => {
+            setDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
+            setAudioStatus("ready");
+            setAudioError(null);
+        };
         const onEnd = () => setIsPlaying(false);
+        const onError = () => {
+            setIsPlaying(false);
+            setAudioStatus("error");
+            setAudioError("Could not load audio track. Please try again.");
+        };
 
         audio.addEventListener("timeupdate", updateTime);
         audio.addEventListener("loadedmetadata", setMeta);
+        audio.addEventListener("canplay", setMeta);
         audio.addEventListener("ended", onEnd);
+        audio.addEventListener("error", onError);
 
         return () => {
             audio.removeEventListener("timeupdate", updateTime);
             audio.removeEventListener("loadedmetadata", setMeta);
+            audio.removeEventListener("canplay", setMeta);
             audio.removeEventListener("ended", onEnd);
+            audio.removeEventListener("error", onError);
         };
-    }, []);
+    }, [audioUrl]);
 
     // Reset when audio changes
     useEffect(() => {
@@ -103,6 +135,8 @@ export function ListeningQuestion({
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setIsPlaying(false);
         setCurrentTime(0);
+        setAudioStatus("loading");
+        setAudioError(null);
     }, [audioUrl]);
 
     // ================= QUESTION INPUT =================
@@ -113,26 +147,30 @@ export function ListeningQuestion({
                     <RadioGroup
                         value={answer || ""}
                         onValueChange={onAnswerChange}
-                        className="space-y-2"
+                        disabled={isSubmitted}
+                        className="flex flex-col gap-2"
                     >
-                        {question.options?.map((option, index) => (
-                            <div
-                                key={index}
-                                className={cn(
-                                    "flex items-center space-x-3 p-3 rounded-lg border transition-colors",
-                                    "hover:bg-muted/50 cursor-pointer",
-                                    answer === option && "border-primary bg-primary/5"
-                                )}
-                            >
-                                <RadioGroupItem value={option} id={`listen-opt-${index}`} />
-                                <Label
-                                    htmlFor={`listen-opt-${index}`}
-                                    className="flex-1 cursor-pointer font-normal"
+                        {question.options?.map((option, index) => {
+                            const optionId = `${question.id}-listen-opt-${index}`;
+                            return (
+                                <div
+                                    key={index}
+                                    className={cn(
+                                        "flex items-center gap-3 p-3 rounded-lg border transition-colors",
+                                        !isSubmitted && "hover:bg-muted/50 cursor-pointer",
+                                        answer === option && "border-primary bg-primary/5"
+                                    )}
                                 >
-                                    {option}
-                                </Label>
-                            </div>
-                        ))}
+                                    <RadioGroupItem value={option} id={optionId} />
+                                    <Label
+                                        htmlFor={optionId}
+                                        className="flex-1 cursor-pointer font-normal"
+                                    >
+                                        {option}
+                                    </Label>
+                                </div>
+                            );
+                        })}
                     </RadioGroup>
                 );
 
@@ -142,6 +180,7 @@ export function ListeningQuestion({
                     <Input
                         value={answer || ""}
                         onChange={(e) => onAnswerChange(e.target.value)}
+                        disabled={isSubmitted}
                         aria-label={`Answer for question ${questionNumber}`}
                         placeholder="Type your answer here"
                         className="max-w-md"
@@ -183,54 +222,71 @@ export function ListeningQuestion({
 
                 {/* Audio Player */}
                 {audioUrl ? (
-                    <div className="bg-muted/50 rounded-lg p-4 space-y-3">
-                        <div className="flex items-center gap-3">
-                            <Button
-                                variant="outline"
-                                size="icon"
-                                onClick={togglePlay}
-                                aria-label={isPlaying ? "Pause audio" : "Play audio"}
-                                className="h-10 w-10"
-                            >
-                                {isPlaying ? (
-                                    <Pause className="h-4 w-4" aria-hidden="true" />
-                                ) : (
-                                    <Play className="h-4 w-4 ml-0.5" aria-hidden="true" />
-                                )}
-                            </Button>
+                    <div className="bg-muted/50 rounded-lg p-4 flex flex-col gap-3">
+                        {audioError ? (
+                            <Alert variant="destructive">
+                                <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+                                    <span>{audioError}</span>
+                                    <Button type="button" variant="outline" size="sm" onClick={handleRetryAudio}>
+                                        <RotateCcw className="size-3.5" aria-hidden="true" />
+                                        Retry audio
+                                    </Button>
+                                </AlertDescription>
+                            </Alert>
+                        ) : (
+                            <>
+                                <div className="flex items-center gap-3">
+                                    <Button
+                                        variant="outline"
+                                        size="icon"
+                                        onClick={togglePlay}
+                                        disabled={audioStatus === "loading" && duration === 0}
+                                        aria-label={isPlaying ? "Pause audio" : "Play audio"}
+                                        className="h-10 w-10 shrink-0"
+                                    >
+                                        {isPlaying ? (
+                                            <Pause className="h-4 w-4" aria-hidden="true" />
+                                        ) : (
+                                            <Play className="h-4 w-4 ml-0.5" aria-hidden="true" />
+                                        )}
+                                    </Button>
 
-                            <div className="flex-1">
-                                <Slider
-                                    value={[currentTime]}
-                                    max={duration || 100}
-                                    step={1}
-                                    aria-label="Audio progress"
-                                    onValueChange={handleSeek}
-                                    className="w-full"
-                                />
-                            </div>
+                                    <div className="flex-1 min-w-0">
+                                        <Slider
+                                            value={[currentTime]}
+                                            max={duration || 100}
+                                            step={1}
+                                            aria-label="Audio progress"
+                                            onValueChange={handleSeek}
+                                            className="w-full"
+                                        />
+                                    </div>
 
-                            <span className="text-sm text-muted-foreground min-w-[80px] text-right">
-                                {formatTime(currentTime)} / {formatTime(duration)}
-                            </span>
-                        </div>
+                                    <span className="text-sm text-muted-foreground min-w-[80px] text-right tabular-nums">
+                                        {audioStatus === "loading" && duration === 0
+                                            ? "Loading..."
+                                            : `${formatTime(currentTime)} / ${formatTime(duration)}`}
+                                    </span>
+                                </div>
 
-                        <div className="flex items-center gap-2">
-                            <Volume2 className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                            <Slider
-                                value={[volume]}
-                                max={100}
-                                step={1}
-                                aria-label="Audio volume"
-                                onValueChange={handleVolumeChange}
-                                className="w-24"
-                            />
-                        </div>
+                                <div className="flex items-center gap-2">
+                                    <Volume2 className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                                    <Slider
+                                        value={[volume]}
+                                        max={100}
+                                        step={1}
+                                        aria-label="Audio volume"
+                                        onValueChange={handleVolumeChange}
+                                        className="w-24"
+                                    />
+                                </div>
+                            </>
+                        )}
                     </div>
                 ) : (
-                    <div className="bg-muted/50 rounded-lg p-4 flex items-center gap-3 text-muted-foreground">
-                        <Headphones className="h-5 w-5" />
-                        <span>Audio will play automatically during the test</span>
+                    <div className="bg-muted/50 rounded-lg p-4 flex items-center gap-3 text-sm text-muted-foreground">
+                        <Headphones className="h-5 w-5 shrink-0" aria-hidden="true" />
+                        <span>Use the section audio player above for this question.</span>
                     </div>
                 )}
 

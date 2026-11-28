@@ -45,7 +45,7 @@ export function NextClass({
                         {lesson && inProgress && !isLoading && !error ? "Class in progress" : "Next class"}
                     </h2>
                     <Link
-                        href="/extension?tab=schedule"
+                        href="/schedule"
                         className="inline-flex min-h-8 items-center rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground"
                     >
                         View schedule

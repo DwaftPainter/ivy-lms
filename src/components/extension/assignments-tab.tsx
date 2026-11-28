@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -85,7 +86,7 @@ export function AssignmentsTab({ assignments, enrolledCourses }: AssignmentsTabP
                                             >
                                                 <div className="flex-1 min-w-0">
                                                     <div className="flex flex-wrap items-center gap-2">
-                                                        <h4 className="font-medium text-foreground">
+                                                        <h4 className="font-medium text-foreground [overflow-wrap:anywhere]">
                                                             {assignment.title}
                                                         </h4>
                                                         {assignment.isOverdue &&
@@ -101,10 +102,10 @@ export function AssignmentsTab({ assignments, enrolledCourses }: AssignmentsTabP
                                                             {getSkillLabel(assignment.skill)}
                                                         </Badge>
                                                         <Badge variant="outline">
-                                                            {assignment.type}
+                                                            {assignment.type.replace(/_/g, " ")}
                                                         </Badge>
                                                     </div>
-                                                    <p className="text-sm text-muted-foreground mt-1">
+                                                    <p className="text-sm text-muted-foreground mt-1 tabular-nums">
                                                         Due: {formatDueDate(assignment.dueDate)}
                                                     </p>
                                                 </div>
@@ -115,20 +116,37 @@ export function AssignmentsTab({ assignments, enrolledCourses }: AssignmentsTabP
                                                         {statusBadge.label}
                                                     </Badge>
 
-                                                    {assignment.submission?.score && (
-                                                        <p className="text-sm font-medium">
-                                                            Score: {assignment.submission.score}/
-                                                            {assignment.maxScore}
-                                                        </p>
-                                                    )}
+                                                    {assignment.submission?.score !== null &&
+                                                        assignment.submission?.score !== undefined && (
+                                                            <p className="text-sm font-medium tabular-nums">
+                                                                Score: {assignment.submission.score}/
+                                                                {assignment.maxScore}
+                                                            </p>
+                                                        )}
 
                                                     <Button
+                                                        asChild
                                                         size="sm"
-                                                        onClick={() =>
-                                                            (window.location.href = `/assignments/${assignment.id}`)
+                                                        variant={
+                                                            assignment.submissionStatus ===
+                                                            SubmissionStatus.PENDING
+                                                                ? "default"
+                                                                : "outline"
                                                         }
                                                     >
-                                                        {assignment.submission?.score ? "View" : "Start"}
+                                                        <Link href={`/assignments/${assignment.id}`}>
+                                                            {assignment.submissionStatus ===
+                                                            SubmissionStatus.GRADED ||
+                                                            assignment.submissionStatus ===
+                                                                SubmissionStatus.RETURNED
+                                                                ? "View results"
+                                                                : assignment.submissionStatus ===
+                                                                    SubmissionStatus.SUBMITTED
+                                                                  ? "View submission"
+                                                                  : assignment.submission
+                                                                    ? "Continue"
+                                                                    : "Start"}
+                                                        </Link>
                                                     </Button>
                                                 </div>
                                             </div>

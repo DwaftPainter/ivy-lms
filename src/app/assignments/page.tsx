@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import AuthGuard from "@/components/layout/auth-guard";
 import { AppShell } from "@/components/layout/app-shell";
 import { sidebarNavConfig } from "@/config/student/side-bar-config";
@@ -27,6 +28,9 @@ import {
 } from "@/lib/student-assignments";
 
 export default function StudentAssignmentsPage() {
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const courseFilter = searchParams.get("courseId") || "";
     const [nowMs] = useState(() => Date.now());
     const [data, setData] = useState<AssignmentsData | null>(null);
     const [isLoading, setIsLoading] = useState(true);
@@ -55,14 +59,23 @@ export default function StudentAssignmentsPage() {
         fetchAssignments();
     }, [fetchAssignments]);
 
+    const changeCourse = (courseId: string) => {
+        const params = new URLSearchParams(searchParams.toString());
+        if (courseId) params.set("courseId", courseId);
+        else params.delete("courseId");
+        const query = params.toString();
+        router.replace(query ? `/assignments?${query}` : "/assignments", { scroll: false });
+    };
+
     const resetFilters = () => {
         setSearchQuery("");
         setStatusFilter("all");
         setSkillFilter("all");
+        if (courseFilter) changeCourse("");
     };
 
     const hasActiveFilters =
-        searchQuery.trim().length > 0 || statusFilter !== "all" || skillFilter !== "all";
+        searchQuery.trim().length > 0 || statusFilter !== "all" || skillFilter !== "all" || Boolean(courseFilter);
 
     const classified = useMemo(
         () => (data?.assignments ?? []).map((assignment) => classifyAssignment(assignment, nowMs)),
@@ -71,9 +84,20 @@ export default function StudentAssignmentsPage() {
 
     const overviewCounts = useMemo(() => getOverviewCounts(classified), [classified]);
 
+    const courseOptions = useMemo(() => {
+        const courses = new Map<string, string>();
+        for (const { assignment } of classified) {
+            if (assignment.course) courses.set(assignment.course.id, assignment.course.title);
+        }
+        return [...courses].sort((a, b) => a[1].localeCompare(b[1]));
+    }, [classified]);
+
     const filteredItems = useMemo(
-        () => filterAssignments(classified, { searchQuery, statusFilter, skillFilter }),
-        [classified, searchQuery, skillFilter, statusFilter]
+        () => filterAssignments(
+            courseFilter ? classified.filter(({ assignment }) => assignment.course?.id === courseFilter) : classified,
+            { searchQuery, statusFilter, skillFilter }
+        ),
+        [classified, courseFilter, searchQuery, skillFilter, statusFilter]
     );
 
     const todoGroups = useMemo(() => groupTodoAssignments(filteredItems), [filteredItems]);
@@ -86,6 +110,7 @@ export default function StudentAssignmentsPage() {
     const completedItems = useMemo(() => getCompletedAssignments(filteredItems), [filteredItems]);
 
     const isCompletedOnlyFilter =
+        statusFilter === "completed" ||
         statusFilter === "submitted" ||
         statusFilter === "graded" ||
         statusFilter === "returned";
@@ -99,7 +124,7 @@ export default function StudentAssignmentsPage() {
                     ) : error ? (
                         <AssignmentsErrorState error={error} onRetry={fetchAssignments} />
                     ) : (
-                        <div className="space-y-6">
+                        <div className="flex flex-col gap-6">
                             <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                                 <div className="min-w-0">
                                     <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
@@ -119,7 +144,7 @@ export default function StudentAssignmentsPage() {
                                 </Link>
                             </header>
 
-                            {classified.length === 0 ? (
+                            {classified.length === 0 && !courseFilter ? (
                                 <AssignmentsEmptyState />
                             ) : (
                                 <>
@@ -130,14 +155,21 @@ export default function StudentAssignmentsPage() {
                                         onStatusChange={setStatusFilter}
                                         skillFilter={skillFilter}
                                         onSkillChange={setSkillFilter}
+                                        courseFilter={courseFilter}
+                                        courseOptions={courseOptions}
+                                        onCourseChange={changeCourse}
                                         hasActiveFilters={hasActiveFilters}
                                         onReset={resetFilters}
+                                        totalCount={classified.length}
+                                        todoCount={overviewCounts.todoCount}
+                                        completedCount={overviewCounts.completedCount}
+                                        filteredCount={filteredItems.length}
                                     />
 
                                     {filteredItems.length === 0 ? (
                                         <AssignmentsNoMatchState onReset={resetFilters} />
                                     ) : (
-                                        <div className="space-y-6">
+                                        <div className="flex flex-col gap-6">
                                             {!isCompletedOnlyFilter && (
                                                 <TodoAssignmentsSection
                                                     todoGroups={todoGroups}

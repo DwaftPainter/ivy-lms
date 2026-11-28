@@ -101,6 +101,7 @@ export async function GET(req: NextRequest) {
             return {
                 id: session.id,
                 title: session.title,
+                courseId: session.courseId,
                 course: session.course.title,
                 date: dateStr,
                 startTime: session.startTime,

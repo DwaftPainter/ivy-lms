@@ -62,7 +62,7 @@ export function BottomNavigation() {
                                     aria-label={`${part.title} (${part.questions.length} ${part.questions.length === 1 ? "question" : "questions"})`}
                                     aria-current={isActive ? "step" : undefined}
                                     className={cn(
-                                        "flex flex-col items-center gap-1 px-2 sm:px-3 py-1 rounded-lg transition-colors shrink-0",
+                                        "flex flex-col items-center gap-1 px-2 sm:px-3 py-1 rounded-lg transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                                         isActive
                                             ? "bg-primary/10 text-primary"
                                             : "text-muted-foreground hover:bg-muted"

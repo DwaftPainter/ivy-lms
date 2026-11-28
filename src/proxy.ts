@@ -43,6 +43,14 @@ export function proxy(req: NextRequest) {
             return NextResponse.redirect(new URL(redirectByRole, req.url));
         }
 
+        if (pathname === "/extension") {
+            const destination = req.nextUrl.clone();
+            const tab = destination.searchParams.get("tab");
+            destination.pathname = tab === "assignments" ? "/assignments" : "/schedule";
+            if (tab !== "classes") destination.searchParams.delete("tab");
+            return NextResponse.redirect(destination);
+        }
+
         return NextResponse.next();
     } catch {
         return NextResponse.redirect(new URL("/login", req.url));

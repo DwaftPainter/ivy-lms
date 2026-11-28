@@ -23,7 +23,7 @@ export function AppShell({
     children
 }: AppShellProps) {
     const content = (
-        <main className={cn("flex-1 min-w-0 md:overflow-y-auto", mainClassName)}>
+        <main className={cn("flex-1 min-w-0 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-muted-foreground/50 md:overflow-y-auto", mainClassName)}>
             {children}
         </main>
     );

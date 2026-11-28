@@ -64,6 +64,7 @@ Complete a small, reviewable slice at a time. Keep the application on its existi
 
 ## Phase 7 — Accessibility and responsiveness
 
+- **Status.** Completed App Shell, `AppBottom`, `SidebarInset`, and `IvyAgent` verification slice on `refactor/ui-ux` (after `14c2d87`). See [Phase 7 execution record](acceptance-criteria.md#phase-7-execution-record-app-shell-appbottom--ivy-agent).
 - **Scope and prerequisites.** Consolidate cross-role issues after component and flow improvements. Keep accessibility checks in each earlier phase as well.
 - **Deliverables.** Manual keyboard, screen-reader and zoom/reflow evidence, targeted automated checks, reduced-motion review and a device/browser matrix.
 - **Non-goals.** A universal conformance claim or new feature requirements.

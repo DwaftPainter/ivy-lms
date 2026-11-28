@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { MenuIcon, PanelLeftIcon } from "lucide-react";
+import { PanelLeftIcon } from "lucide-react";
 import { Slot } from "radix-ui";
 
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -172,7 +172,7 @@ function Sidebar({
                     data-sidebar="sidebar"
                     data-slot="sidebar"
                     data-mobile="true"
-                    className="bg-background text-foreground w-(--sidebar-width) p-0"
+                    className="bg-background rounded-r-md text-foreground w-(--sidebar-width) p-0"
                     style={
                         {
                             "--sidebar-width": SIDEBAR_WIDTH_MOBILE
@@ -276,8 +276,7 @@ function SidebarTrigger({ className, onClick, ref, ...props }: React.ComponentPr
             }}
             {...props}
         >
-            <MenuIcon className="size-4 md:hidden" aria-hidden="true" />
-            <PanelLeftIcon className="hidden size-4 md:block" aria-hidden="true" />
+            <PanelLeftIcon className="size-4" aria-hidden="true" />
         </Button>
     );
 }
@@ -314,7 +313,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"div">) {
             className={cn(
                 "bg-background text-foreground flex w-full min-w-0 flex-1 flex-col min-h-svh",
                 "md:min-h-0 md:h-[calc(100svh-1rem)] md:overflow-hidden",
-                "md:peer-data-[variant=inset]:mt-2 md:peer-data-[variant=inset]:mr-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:border md:peer-data-[variant=inset]:border-border/80 md:peer-data-[variant=inset]:shadow-[0_1px_3px_rgba(0,0,0,0.04)]",
+                "md:peer-data-[variant=inset]:w-auto md:peer-data-[variant=inset]:mt-2 md:peer-data-[variant=inset]:mr-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:border md:peer-data-[variant=inset]:border-border/80 md:peer-data-[variant=inset]:shadow-[0_1px_3px_rgba(0,0,0,0.04)]",
                 "md:peer-data-[variant=inset]:peer-data-[collapsible=offcanvas]:peer-data-[state=collapsed]:ml-2",
                 className
             )}

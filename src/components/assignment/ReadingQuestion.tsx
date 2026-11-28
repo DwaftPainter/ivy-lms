@@ -15,9 +15,10 @@ interface ReadingQuestionProps {
     answer: string;
     onAnswerChange: (value: string) => void;
     questionNumber: number;
+    isSubmitted?: boolean;
 }
 
-export function ReadingQuestion({ question, answer, onAnswerChange, questionNumber }: ReadingQuestionProps) {
+export function ReadingQuestion({ question, answer, onAnswerChange, questionNumber, isSubmitted }: ReadingQuestionProps) {
     const [showHint, setShowHint] = useState(false);
 
     const renderQuestionInput = () => {
@@ -27,26 +28,30 @@ export function ReadingQuestion({ question, answer, onAnswerChange, questionNumb
                     <RadioGroup
                         value={answer || ""}
                         onValueChange={onAnswerChange}
-                        className="space-y-2"
+                        disabled={isSubmitted}
+                        className="flex flex-col gap-2"
                     >
-                        {question.options?.map((option, index) => (
-                            <div
-                                key={index}
-                                className={cn(
-                                    "flex items-center space-x-3 p-3 rounded-lg border transition-colors",
-                                    "hover:bg-muted/50 cursor-pointer",
-                                    answer === option && "border-primary bg-primary/5"
-                                )}
-                            >
-                                <RadioGroupItem value={option} id={`option-${index}`} />
-                                <Label
-                                    htmlFor={`option-${index}`}
-                                    className="flex-1 cursor-pointer font-normal"
+                        {question.options?.map((option, index) => {
+                            const optionId = `${question.id}-opt-${index}`;
+                            return (
+                                <div
+                                    key={index}
+                                    className={cn(
+                                        "flex items-center gap-3 p-3 rounded-lg border transition-colors",
+                                        !isSubmitted && "hover:bg-muted/50 cursor-pointer",
+                                        answer === option && "border-primary bg-primary/5"
+                                    )}
                                 >
-                                    {option}
-                                </Label>
-                            </div>
-                        ))}
+                                    <RadioGroupItem value={option} id={optionId} />
+                                    <Label
+                                        htmlFor={optionId}
+                                        className="flex-1 cursor-pointer font-normal [overflow-wrap:anywhere]"
+                                    >
+                                        {option}
+                                    </Label>
+                                </div>
+                            );
+                        })}
                     </RadioGroup>
                 );
 
@@ -55,32 +60,37 @@ export function ReadingQuestion({ question, answer, onAnswerChange, questionNumb
                     <RadioGroup
                         value={answer || ""}
                         onValueChange={onAnswerChange}
-                        className="flex gap-4"
+                        disabled={isSubmitted}
+                        className="flex flex-wrap gap-2.5 sm:gap-4"
                     >
-                        {["True", "False", "Not Given"].map((option) => (
-                            <div
-                                key={option}
-                                className={cn(
-                                    "flex items-center space-x-2 px-4 py-2 rounded-lg border transition-colors",
-                                    "hover:bg-muted/50 cursor-pointer",
-                                    answer === option && "border-primary bg-primary/5"
-                                )}
-                            >
-                                <RadioGroupItem value={option} id={`tf-${option}`} />
-                                <Label htmlFor={`tf-${option}`} className="cursor-pointer font-normal">
-                                    {option}
-                                </Label>
-                            </div>
-                        ))}
+                        {["True", "False", "Not Given"].map((option) => {
+                            const tfId = `${question.id}-tf-${option.replace(/\s+/g, "-")}`;
+                            return (
+                                <div
+                                    key={option}
+                                    className={cn(
+                                        "flex items-center gap-2 px-4 py-2 rounded-lg border transition-colors",
+                                        !isSubmitted && "hover:bg-muted/50 cursor-pointer",
+                                        answer === option && "border-primary bg-primary/5"
+                                    )}
+                                >
+                                    <RadioGroupItem value={option} id={tfId} />
+                                    <Label htmlFor={tfId} className="cursor-pointer font-normal">
+                                        {option}
+                                    </Label>
+                                </div>
+                            );
+                        })}
                     </RadioGroup>
                 );
 
             case "fill_blank":
                 return (
-                    <div className="space-y-4">
+                    <div className="flex flex-col gap-4">
                         <Input
                             value={answer || ""}
                             onChange={(e) => onAnswerChange(e.target.value)}
+                            disabled={isSubmitted}
                             aria-label={`Answer for question ${questionNumber}`}
                             placeholder="Type your answer here"
                             className="max-w-md"
@@ -93,8 +103,9 @@ export function ReadingQuestion({ question, answer, onAnswerChange, questionNumb
                     <select
                         value={answer || ""}
                         onChange={(e) => onAnswerChange(e.target.value)}
+                        disabled={isSubmitted}
                         aria-label={`Answer for question ${questionNumber}`}
-                        className="w-full max-w-md p-2 rounded-md border border-input bg-background"
+                        className="h-10 w-full max-w-md rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50"
                     >
                         <option value="">Select an answer</option>
                         {question.options?.map((option, index) => (
@@ -110,6 +121,7 @@ export function ReadingQuestion({ question, answer, onAnswerChange, questionNumb
                     <Textarea
                         value={answer || ""}
                         onChange={(e) => onAnswerChange(e.target.value)}
+                        disabled={isSubmitted}
                         aria-label={`Answer for question ${questionNumber}`}
                         placeholder="Type your answer here"
                         className="min-h-[120px]"
