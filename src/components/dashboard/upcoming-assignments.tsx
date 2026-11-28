@@ -44,7 +44,7 @@ export function NextAssignment({
     onRetry: () => void;
 }) {
     const assignment = item?.assignment;
-    const action = assignment?.submission ? "Resume assignment" : "Open assignment";
+    const action = assignment?.submission ? "Continue" : "Start";
 
     return (
         <section aria-labelledby="next-assignment-heading" className="min-w-0">
