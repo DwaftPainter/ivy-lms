@@ -123,13 +123,13 @@ export function IvyAgent() {
                 variant="outline"
                 className={cn(
                     "cursor-pointer h-7 gap-1.5 rounded-md border-border/90 bg-background px-2.5 text-xs font-medium text-foreground shadow-xs transition-colors hover:bg-muted",
-                    open && "border-primary/35 bg-primary/5 text-primary hover:bg-primary/10"
+                    open && "border-primary/35 bg-primary/5 text-primary dark:text-red-400 hover:bg-primary/10"
                 )}
                 aria-expanded={open}
                 aria-controls={open ? id : undefined}
                 onClick={() => (open ? hide() : setOpen(true))}
             >
-                <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
+                <Sparkles className="size-3.5 text-primary dark:text-red-400" aria-hidden="true" />
                 <span>IVY Agent</span>
             </Button>
 
@@ -152,7 +152,7 @@ export function IvyAgent() {
                 >
                     <header className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-border/70 px-3.5">
                         <div className="flex min-w-0 items-center gap-2">
-                            <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                            <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary dark:text-red-400">
                                 <Sparkles className="size-3" aria-hidden="true" />
                             </span>
                             <h2
@@ -228,7 +228,7 @@ export function IvyAgent() {
                         {messages.length === 0 ? (
                             <div className="flex min-h-full flex-col px-2 py-4 text-center">
                                 <div className="my-auto flex w-full flex-col items-center">
-                                    <div className="mb-3 flex size-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/8 text-primary">
+                                    <div className="mb-3 flex size-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/8 text-primary dark:text-red-400">
                                         <Sparkles className="size-5" aria-hidden="true" />
                                     </div>
                                     <h3 className="text-base font-semibold tracking-tight text-foreground">
@@ -247,7 +247,7 @@ export function IvyAgent() {
                                                     type="button"
                                                     disabled={pending}
                                                     onClick={() => void sendContent(item.prompt)}
-                                                    className="inline-flex items-center gap-1.5 rounded-full border border-border/90 bg-muted/35 px-3 py-1.5 text-xs font-medium text-foreground shadow-2xs transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50"
+                                                    className="inline-flex items-center gap-1.5 rounded-full border border-border/90 bg-muted/35 px-3 py-1.5 text-xs font-medium text-foreground shadow-2xs transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary dark:hover:text-red-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50"
                                                 >
                                                     <Icon
                                                         className="size-3.5 shrink-0 text-muted-foreground"
@@ -284,7 +284,7 @@ export function IvyAgent() {
                                             <div className="max-w-[92%] rounded-2xl rounded-bl-sm border border-border/80 bg-muted/35 px-3.5 py-2.5 text-foreground">
                                                 <div className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
                                                     <Sparkles
-                                                        className="size-3 text-primary"
+                                                        className="size-3 text-primary dark:text-red-400"
                                                         aria-hidden="true"
                                                     />
                                                     <span>IVY Agent</span>

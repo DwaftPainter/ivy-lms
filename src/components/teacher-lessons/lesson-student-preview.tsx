@@ -40,9 +40,9 @@ export function LessonStudentPreview({
 }: LessonStudentPreviewProps) {
     return (
         <div className="space-y-6">
-            <Alert className="bg-blue-50 border-blue-200">
-                <Eye className="w-4 h-4 text-blue-500" />
-                <AlertDescription className="text-blue-700">
+            <Alert className="bg-blue-50 border-blue-200 dark:bg-blue-950/50 dark:border-blue-900">
+                <Eye className="w-4 h-4 text-blue-500 dark:text-blue-400" />
+                <AlertDescription className="text-blue-700 dark:text-blue-200">
                     This is how students will see this session. All editing controls are hidden.
                 </AlertDescription>
             </Alert>

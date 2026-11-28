@@ -75,7 +75,7 @@ export function NavMain({
                                         className={cn(
                                             "group/menu-button transition-colors hover:bg-background/70 hover:text-foreground",
                                             (itemIsActive || hasActiveChild) &&
-                                                "border border-border/80 bg-background font-semibold text-foreground shadow-xs max-md:border-primary/20 max-md:bg-primary/8 max-md:text-primary"
+                                                "border border-border/80 bg-background font-semibold text-foreground shadow-xs max-md:border-primary/20 max-md:bg-primary/8 max-md:text-primary dark:max-md:text-red-400"
                                         )}
                                     >
                                         {item.icon && (
@@ -83,7 +83,7 @@ export function NavMain({
                                                 className={cn(
                                                     "size-4 shrink-0 transition-colors",
                                                     itemIsActive || hasActiveChild
-                                                        ? "text-primary"
+                                                        ? "text-primary dark:text-red-400"
                                                         : "text-muted-foreground group-hover/menu-button:text-foreground"
                                                 )}
                                                 aria-hidden="true"
@@ -105,7 +105,7 @@ export function NavMain({
                                                         isActive={subItemIsActive}
                                                         className={cn(
                                                             subItemIsActive &&
-                                                                "bg-background font-semibold text-primary shadow-xs"
+                                                                "bg-background font-semibold text-primary dark:text-red-400 shadow-xs"
                                                         )}
                                                     >
                                                         <Link
@@ -136,7 +136,7 @@ export function NavMain({
                                 className={cn(
                                     "group/menu-button transition-colors hover:bg-background/70 hover:text-foreground",
                                     "data-[active=true]:border data-[active=true]:border-border/80 data-[active=true]:bg-background data-[active=true]:font-semibold data-[active=true]:text-foreground data-[active=true]:shadow-xs",
-                                    "max-md:data-[active=true]:border-primary/20 max-md:data-[active=true]:bg-primary/8 max-md:data-[active=true]:text-primary"
+                                    "max-md:data-[active=true]:border-primary/20 max-md:data-[active=true]:bg-primary/8 max-md:data-[active=true]:text-primary dark:max-md:data-[active=true]:text-red-400"
                                 )}
                             >
                                 <Link
@@ -149,7 +149,7 @@ export function NavMain({
                                             className={cn(
                                                 "size-4 shrink-0 transition-colors",
                                                 itemIsActive
-                                                    ? "text-primary"
+                                                    ? "text-primary dark:text-red-400"
                                                     : "text-muted-foreground group-hover/menu-button:text-foreground"
                                             )}
                                             aria-hidden="true"

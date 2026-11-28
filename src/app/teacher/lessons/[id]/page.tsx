@@ -195,7 +195,7 @@ export default function TeacherLessonDetailPage() {
               label: getSessionStatusLabel(sessionStatus),
               color: getSessionStatusColor(sessionStatus)
           }
-        : { label: "Unknown", color: "bg-gray-100 text-gray-700" };
+        : { label: "Unknown", color: "bg-muted text-muted-foreground border-border" };
 
     return (
         <div className="p-4 sm:p-6 max-w-6xl mx-auto">
@@ -262,14 +262,14 @@ export default function TeacherLessonDetailPage() {
                     {session.isPublished ? (
                         <Badge
                             variant="outline"
-                            className="bg-green-100 text-green-700 border-green-200"
+                            className="bg-green-100 text-green-700 border-green-200 dark:bg-green-950/60 dark:text-green-300 dark:border-green-900"
                         >
                             Published
                         </Badge>
                     ) : (
                         <Badge
                             variant="outline"
-                            className="bg-amber-100 text-amber-700 border-amber-200"
+                            className="bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-900"
                         >
                             Draft
                         </Badge>

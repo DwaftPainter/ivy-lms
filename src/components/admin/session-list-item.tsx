@@ -37,8 +37,8 @@ export function SessionListItem({ session, onEdit, onDelete }: SessionListItemPr
                             className={cn(
                                 "px-2 py-0.5 rounded-full text-xs",
                                 session.isPublished
-                                    ? "bg-green-100 text-green-700"
-                                    : "bg-yellow-100 text-yellow-700"
+                                    ? "bg-green-100 text-green-700 dark:bg-green-950/60 dark:text-green-300"
+                                    : "bg-yellow-100 text-yellow-700 dark:bg-yellow-950/60 dark:text-yellow-300"
                             )}
                         >
                             {session.isPublished ? "Published" : "Draft"}

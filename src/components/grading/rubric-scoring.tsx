@@ -76,7 +76,7 @@ export function RubricScoring({
                 <div className="flex items-center justify-between">
                     <CardTitle className="text-base font-semibold">Grading Rubric</CardTitle>
                     {hasChanges && (
-                        <Badge variant="outline" className="text-amber-600 border-amber-500">
+                        <Badge variant="outline" className="text-amber-600 border-amber-500 dark:text-amber-400 dark:border-amber-600">
                             Unsaved Changes
                         </Badge>
                     )}

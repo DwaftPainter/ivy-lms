@@ -16,10 +16,10 @@ interface AssignmentContentViewerProps {
 }
 
 const SKILL_BADGE_COLORS: Record<IeltsSkill, string> = {
-    [IeltsSkill.READING]: "bg-blue-100 text-blue-700 border-blue-200",
-    [IeltsSkill.LISTENING]: "bg-purple-100 text-purple-700 border-purple-200",
-    [IeltsSkill.WRITING]: "bg-amber-100 text-amber-700 border-amber-200",
-    [IeltsSkill.SPEAKING]: "bg-emerald-100 text-emerald-700 border-emerald-200"
+    [IeltsSkill.READING]: "bg-blue-100 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-900",
+    [IeltsSkill.LISTENING]: "bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-900",
+    [IeltsSkill.WRITING]: "bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-900",
+    [IeltsSkill.SPEAKING]: "bg-emerald-100 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-900"
 };
 
 function getSkillIcon(skill: IeltsSkill) {
@@ -71,9 +71,9 @@ export function AssignmentContentViewer({
                     <div className="text-sm text-muted-foreground space-y-4">
                         <p>{assignment.description || "No assignment description available."}</p>
                         {assignment.type.includes("WRITING") && (
-                            <div className="bg-amber-50 rounded-lg p-4">
-                                <p className="font-medium text-amber-800">Writing Task</p>
-                                <p className="text-amber-700 mt-1">
+                            <div className="bg-amber-50 border border-amber-200 dark:bg-amber-950/40 dark:border-amber-900 rounded-lg p-4">
+                                <p className="font-medium text-amber-800 dark:text-amber-200">Writing Task</p>
+                                <p className="text-amber-700 dark:text-amber-300 mt-1">
                                     Students submit written essays based on the assignment
                                     instructions.
                                 </p>
@@ -99,7 +99,7 @@ export function AssignmentContentViewer({
                         variant="outline"
                         className={cn(
                             SKILL_BADGE_COLORS[assignment.skill] ||
-                                "bg-gray-100 text-gray-700 border-gray-200"
+                                "bg-muted text-muted-foreground border-border"
                         )}
                     >
                         {sections.length} {sections.length === 1 ? "Section" : "Sections"}

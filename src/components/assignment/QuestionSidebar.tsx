@@ -129,7 +129,7 @@ export function QuestionSidebar({ isCollapsed, onSelectQuestion }: QuestionSideb
                                                             "w-full px-3 py-2 flex items-center gap-2 rounded-md text-left",
                                                             "transition-colors text-sm focus-visible:outline-2 focus-visible:outline-ring",
                                                             isCurrent
-                                                                ? "bg-primary/10 text-primary font-medium"
+                                                                ? "bg-primary/10 text-primary dark:text-red-400 font-medium"
                                                                 : "hover:bg-muted/50 text-muted-foreground",
                                                             isAnswered && !isCurrent && "text-foreground"
                                                         )}

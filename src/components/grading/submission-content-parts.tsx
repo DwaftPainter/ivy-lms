@@ -142,7 +142,7 @@ export function SubmissionAiGradingSummary({
     return (
         <div className="bg-blue-500/5 border border-blue-500/20 rounded-lg p-4 space-y-2">
             <div className="flex items-center gap-2">
-                <Badge variant="outline" className="text-blue-600 border-blue-500">
+                <Badge variant="outline" className="text-blue-600 border-blue-500 dark:text-blue-400 dark:border-blue-600">
                     AI Graded
                 </Badge>
                 <span className="text-sm font-medium">Band Score: {aiScore}</span>

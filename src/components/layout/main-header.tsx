@@ -5,6 +5,7 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 import { usePathname } from "next/navigation";
 import { useMemo } from "react";
 import { NotificationBell } from "@/components/notifications/notification-bell";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 interface NavItem {
     title: string;
@@ -72,6 +73,7 @@ const MainHeader = ({ navMain = [] }: MainHeaderProps) => {
                 )}
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
+                <ThemeToggle />
                 <NotificationBell />
             </div>
         </header>
