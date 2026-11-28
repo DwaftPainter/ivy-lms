@@ -120,7 +120,7 @@ export function AssignmentRow({ item }: { item: ClassifiedAssignment }) {
 
     return (
         <li className="px-4 py-4 transition-colors hover:bg-muted/40 sm:px-6">
-            <div className="flex flex-col gap-3 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-4 xl:grid-cols-[minmax(0,1fr)_10.5rem_11.5rem_11.5rem]">
+            <div className="flex flex-col gap-3 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-4 xl:grid-cols-[minmax(0,1fr)_12.5rem_11.5rem_10.5rem]">
                 <div className="min-w-0">
                     <h3 className="text-base font-semibold leading-snug text-foreground [overflow-wrap:anywhere]">
                         {assignment.title}

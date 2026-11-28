@@ -37,6 +37,7 @@ export interface AssignmentsData {
 export type StatusFilterValue =
     | "all"
     | "todo"
+    | "completed"
     | "overdue"
     | "in_progress"
     | "not_started"
@@ -137,29 +138,27 @@ export function getRowPresentation(item: ClassifiedAssignment): RowPresentation 
             return {
                 statusLabel: "In progress",
                 statusVariant: "secondary",
-                actionLabel: "Resume assignment",
+                actionLabel: "Continue",
                 actionVariant: "default"
             };
         }
         return {
             statusLabel: "Not started",
             statusVariant: "outline",
-            actionLabel: "Open assignment",
+            actionLabel: "Start",
             actionVariant: "default"
         };
     }
 
     const completedBadge = getStudentSubmissionStatusBadge(assignment.submissionStatus);
-    const hasDestinationResult =
-        (assignment.submissionStatus === SubmissionStatus.GRADED ||
-            assignment.submissionStatus === SubmissionStatus.RETURNED) &&
-        assignment.skill === IeltsSkill.WRITING &&
-        Boolean(assignment.submission?.feedback);
+    const hasResults =
+        assignment.submissionStatus === SubmissionStatus.GRADED ||
+        assignment.submissionStatus === SubmissionStatus.RETURNED;
 
     return {
         statusLabel: completedBadge.label,
         statusVariant: completedBadge.variant,
-        actionLabel: hasDestinationResult ? "View result" : "View submission",
+        actionLabel: hasResults ? "View results" : "View submission",
         actionVariant: "outline"
     };
 }
@@ -218,6 +217,8 @@ export function filterAssignments(
         switch (statusFilter) {
             case "todo":
                 return isPending;
+            case "completed":
+                return !isPending;
             case "overdue":
                 return isOverdue;
             case "in_progress":

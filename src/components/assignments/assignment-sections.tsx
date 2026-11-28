@@ -11,14 +11,15 @@ import { AssignmentRow } from "./assignment-row";
 
 export function AssignmentsLoadingSkeleton() {
     return (
-        <div className="space-y-6" aria-busy="true">
+        <div className="flex flex-col gap-6" aria-busy="true">
             <p role="status" className="sr-only">
                 Loading assignments
             </p>
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
                 <Skeleton className="h-9 w-56 motion-reduce:animate-none" />
                 <Skeleton className="h-5 w-72 max-w-full motion-reduce:animate-none" />
             </div>
+            <Skeleton className="h-10 w-full max-w-md motion-reduce:animate-none" />
             <Card className="p-4">
                 <div className="flex flex-col gap-3 sm:flex-row">
                     <Skeleton className="h-9 flex-1 motion-reduce:animate-none" />

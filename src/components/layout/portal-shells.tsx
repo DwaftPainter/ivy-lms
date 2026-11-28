@@ -26,6 +26,8 @@ import {
 import { adminSidebarNavConfig } from "@/config/admin/side-bar-config";
 import { sidebarNavConfig } from "@/config/student/side-bar-config";
 import { teacherSidebarNavConfig } from "@/config/teacher/side-bar-config";
+import { getSkillLabel } from "@/lib/ielts-badges";
+import { Spinner } from "@/components/ui/spinner";
 import { useAssignmentSessionStore } from "@/store/assignment-session.store";
 import { useAuthStore } from "@/store/auth.store";
 
@@ -118,6 +120,8 @@ export function AdminLayoutShell({ children }: { children: React.ReactNode }) {
     );
 }
 
+type HelpTopic = "instructions" | "time" | "criteria" | "shortcuts" | null;
+
 export function AssignmentExamLayoutShell({ children }: { children: React.ReactNode }) {
     const params = useParams();
     const router = useRouter();
@@ -125,9 +129,18 @@ export function AssignmentExamLayoutShell({ children }: { children: React.ReactN
     const [isFullscreen, setIsFullscreen] = useState(false);
     const [finishDialogOpen, setFinishDialogOpen] = useState(false);
     const [showSubmittedToast, setShowSubmittedToast] = useState(false);
+    const [helpTopic, setHelpTopic] = useState<HelpTopic>(null);
     const { currentAssignment, answers, submitAssignment, isSubmitting } =
         useAssignmentSessionStore();
     const isSubmitted = !!currentAssignment?.submission?.submittedAt;
+
+    const handleGoBack = () => {
+        if (typeof window !== "undefined" && window.history.length > 1) {
+            router.back();
+        } else {
+            router.push("/assignments");
+        }
+    };
 
     const toggleFullscreen = () => {
         if (!document.fullscreenElement) {
@@ -171,15 +184,25 @@ export function AssignmentExamLayoutShell({ children }: { children: React.ReactN
                             <Button
                                 variant="ghost"
                                 size="icon"
-                                onClick={() => router.back()}
+                                onClick={handleGoBack}
                                 aria-label="Go back"
                                 className="shrink-0 text-text-secondary hover:bg-white/10 hover:text-text-secondary"
                             >
                                 <ArrowLeft className="size-5" aria-hidden="true" />
                             </Button>
-                            <h1 className="min-w-0 truncate text-base font-semibold text-text-secondary sm:text-lg">
-                                {currentAssignment?.title || "Assignment"}
-                            </h1>
+                            <div className="min-w-0 flex items-center gap-2">
+                                <h1 className="min-w-0 truncate text-base font-semibold text-text-secondary sm:text-lg">
+                                    {currentAssignment?.title || "Assignment"}
+                                </h1>
+                                {currentAssignment?.skill && (
+                                    <Badge
+                                        variant="secondary"
+                                        className="hidden shrink-0 sm:inline-flex"
+                                    >
+                                        {getSkillLabel(currentAssignment.skill)}
+                                    </Badge>
+                                )}
+                            </div>
                         </div>
 
                         <div className="flex shrink-0 flex-wrap items-center gap-1.5 sm:gap-2">
@@ -209,16 +232,24 @@ export function AssignmentExamLayoutShell({ children }: { children: React.ReactN
                                     </Button>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end" className="w-56">
-                                    <DropdownMenuItem>Assignment Instructions</DropdownMenuItem>
-                                    <DropdownMenuItem>Time Guidelines</DropdownMenuItem>
-                                    <DropdownMenuItem>Grading Criteria</DropdownMenuItem>
-                                    <DropdownMenuItem>Keyboard Shortcuts</DropdownMenuItem>
+                                    <DropdownMenuItem onSelect={() => setHelpTopic("instructions")}>
+                                        Assignment Instructions
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onSelect={() => setHelpTopic("time")}>
+                                        Time Guidelines
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onSelect={() => setHelpTopic("criteria")}>
+                                        Grading Criteria
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onSelect={() => setHelpTopic("shortcuts")}>
+                                        Navigation Tips
+                                    </DropdownMenuItem>
                                 </DropdownMenuContent>
                             </DropdownMenu>
 
                             {isSubmitted ? (
                                 <Badge className="border-green-300 bg-green-100 px-3 py-1 text-green-700">
-                                    <CheckCircle2 className="mr-1 size-4" />
+                                    <CheckCircle2 className="mr-1 size-4" aria-hidden="true" />
                                     Submitted
                                 </Badge>
                             ) : (
@@ -229,7 +260,14 @@ export function AssignmentExamLayoutShell({ children }: { children: React.ReactN
                                     disabled={!hasAnswers || isSubmitting}
                                     className="bg-white font-medium text-primary hover:bg-white/90"
                                 >
-                                    {isSubmitting ? "Submitting..." : "Submit"}
+                                    {isSubmitting ? (
+                                        <>
+                                            <Spinner data-icon="inline-start" aria-hidden="true" />
+                                            Submitting...
+                                        </>
+                                    ) : (
+                                        "Submit"
+                                    )}
                                 </Button>
                             )}
                         </div>
@@ -251,7 +289,85 @@ export function AssignmentExamLayoutShell({ children }: { children: React.ReactN
                                     Cancel
                                 </Button>
                                 <Button onClick={handleFinish} disabled={isSubmitting}>
-                                    {isSubmitting ? "Submitting..." : "Submit"}
+                                    {isSubmitting ? (
+                                        <>
+                                            <Spinner data-icon="inline-start" aria-hidden="true" />
+                                            Submitting...
+                                        </>
+                                    ) : (
+                                        "Submit"
+                                    )}
+                                </Button>
+                            </DialogFooter>
+                        </DialogContent>
+                    </Dialog>
+
+                    <Dialog open={helpTopic !== null} onOpenChange={(open) => !open && setHelpTopic(null)}>
+                        <DialogContent>
+                            <DialogHeader>
+                                <DialogTitle>
+                                    {helpTopic === "instructions" && "Assignment Instructions"}
+                                    {helpTopic === "time" && "Time Guidelines"}
+                                    {helpTopic === "criteria" && "Grading Criteria"}
+                                    {helpTopic === "shortcuts" && "Navigation Tips"}
+                                </DialogTitle>
+                                <DialogDescription>
+                                    {currentAssignment?.title || "Current IELTS assignment"}
+                                </DialogDescription>
+                            </DialogHeader>
+                            <div className="flex flex-col gap-3 text-sm text-foreground">
+                                {helpTopic === "instructions" && (
+                                    <>
+                                        <p className="leading-relaxed text-muted-foreground">
+                                            {currentAssignment?.instructions ||
+                                                currentAssignment?.description ||
+                                                "Read each prompt carefully and complete all parts before submitting."}
+                                        </p>
+                                    </>
+                                )}
+                                {helpTopic === "time" && (
+                                    <p className="leading-relaxed text-muted-foreground">
+                                        Keep track of the session timer while working through each part.
+                                        Your in-progress responses are saved automatically in this session
+                                        as you switch questions or resize the screen.
+                                    </p>
+                                )}
+                                {helpTopic === "criteria" && (
+                                    currentAssignment?.rubric?.criteria?.length ? (
+                                        <ul className="flex flex-col gap-2">
+                                            {currentAssignment.rubric.criteria.map((c) => (
+                                                <li key={c.id} className="rounded-md border p-2.5">
+                                                    <div className="flex items-center justify-between gap-2 font-medium">
+                                                        <span>{c.name}</span>
+                                                        <span className="text-xs text-muted-foreground tabular-nums">
+                                                            Max {c.maxScore}
+                                                        </span>
+                                                    </div>
+                                                    {c.description && (
+                                                        <p className="mt-1 text-xs text-muted-foreground">
+                                                            {c.description}
+                                                        </p>
+                                                    )}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    ) : (
+                                        <p className="leading-relaxed text-muted-foreground">
+                                            Submissions are evaluated against standard IELTS task criteria
+                                            (maximum score: {currentAssignment?.maxScore ?? 9}).
+                                        </p>
+                                    )
+                                )}
+                                {helpTopic === "shortcuts" && (
+                                    <p className="leading-relaxed text-muted-foreground">
+                                        Use Previous and Next in the bottom bar, or open the Question
+                                        List to jump directly between parts and questions.
+                                    </p>
+                                )}
+                            </div>
+                            <DialogFooter>
+                                <Button variant="outline" onClick={() => setHelpTopic(null)}>
+                                    Close
                                 </Button>
                             </DialogFooter>
                         </DialogContent>

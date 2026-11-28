@@ -1,121 +1,87 @@
-"use client";
+﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { BookOpen } from "lucide-react";
 import { CourseCard } from "@/components/course/course-card";
-import { useEnrollmentStore, EnrolledCourse } from "@/store/enrollment.store";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { BookOpen, BookCheck, BookOpen as BookOpenIcon, Calendar } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EnrollmentStatus } from "@/enums/erollment.enum";
-import Loader from "@/components/custom-ui/loader";
+import { useEnrollmentStore } from "@/store/enrollment.store";
 
-const CoursesPage = () => {
-    const { isLoading, fetchEnrolledCourses, getCoursesByStatus } = useEnrollmentStore();
-    const [activeTab, setActiveTab] = useState<EnrollmentStatus>(EnrollmentStatus.STUDYING);
+const courseTabs = [
+    { status: EnrollmentStatus.STUDYING, label: "Studying", empty: "No courses in progress." },
+    { status: EnrollmentStatus.UPCOMING, label: "Upcoming", empty: "No upcoming courses." },
+    { status: EnrollmentStatus.DONE, label: "Completed", empty: "No completed courses yet." }
+];
+
+export default function CoursesPage() {
+    const { enrolledCourses, isLoading, error, fetchEnrolledCourses } = useEnrollmentStore();
 
     useEffect(() => {
-        fetchEnrolledCourses();
+        void fetchEnrolledCourses();
     }, [fetchEnrolledCourses]);
 
-    const studyingCourses = getCoursesByStatus(EnrollmentStatus.STUDYING);
-    const upcomingCourses = getCoursesByStatus(EnrollmentStatus.UPCOMING);
-    const doneCourses = getCoursesByStatus(EnrollmentStatus.DONE);
-
-    const renderCourseGrid = (courses: EnrolledCourse[], emptyMessage: string) => {
-        if (courses.length === 0) {
-            return (
-                <div className="p-4 w-full">
-                    <div className="flex flex-col items-center justify-center py-16 text-center">
-                        <BookOpen className="w-16 h-16 text-muted-foreground mb-6" />
-                        <h3 className="text-lg font-medium text-foreground mb-2">{emptyMessage}</h3>
-                        <p className="text-sm text-muted-foreground max-w-sm">
-                            You haven&apos;t enrolled in any courses yet. Browse available courses to get
-                            started.
-                        </p>
-                    </div>
-                </div>
-            );
-        }
-
-        return (
-            <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-                {courses.map((course) => (
-                    <CourseCard key={course.id} course={course} />
-                ))}
-            </div>
-        );
-    };
-
-    if (isLoading) {
-        return (
-            <div className="mx-auto flex size-full w-full max-w-6xl items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
-                <div className="flex flex-col items-center gap-4">
-                    <Loader />
-                </div>
-            </div>
-        );
-    }
+    const groups = courseTabs.map((tab) => ({
+        ...tab,
+        courses: enrolledCourses.filter((course) => course.status === tab.status)
+    }));
 
     return (
-        <div className="mx-auto w-full max-w-6xl space-y-6 px-4 pb-12 pt-6 sm:px-6 sm:pt-8 lg:px-8">
-            <header>
-                <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                    Courses
-                </h1>
+        <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+            <header className="mb-5 sm:mb-7">
+                <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Courses</h1>
                 <p className="mt-1.5 text-sm text-text-primary sm:text-base">
-                    View and manage your enrolled IELTS courses.
+                    Track your IELTS course progress and see what&apos;s coming up.
                 </p>
             </header>
 
-            {/* Tabs */}
-            <Tabs
-                value={activeTab}
-                onValueChange={(value) => setActiveTab(value as EnrollmentStatus)}
-                className="w-full"
-            >
-                <TabsList className="mb-6">
-                    <TabsTrigger value={EnrollmentStatus.STUDYING} className="gap-2">
-                        <BookOpenIcon className="w-4 h-4" />
-                        Studying
-                        {studyingCourses.length > 0 && (
-                            <span className="ml-1 text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full">
-                                {studyingCourses.length}
-                            </span>
-                        )}
-                    </TabsTrigger>
-                    <TabsTrigger value={EnrollmentStatus.UPCOMING} className="gap-2">
-                        <Calendar className="w-4 h-4" />
-                        Upcoming
-                        {upcomingCourses.length > 0 && (
-                            <span className="ml-1 text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full">
-                                {upcomingCourses.length}
-                            </span>
-                        )}
-                    </TabsTrigger>
-                    <TabsTrigger value={EnrollmentStatus.DONE} className="gap-2">
-                        <BookCheck className="w-4 h-4" />
-                        Done
-                        {doneCourses.length > 0 && (
-                            <span className="ml-1 text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full">
-                                {doneCourses.length}
-                            </span>
-                        )}
-                    </TabsTrigger>
+            <Tabs defaultValue={EnrollmentStatus.STUDYING} className="gap-4">
+                <TabsList aria-label="Course status" className="grid w-full grid-cols-3 group-data-[orientation=horizontal]/tabs:h-11 sm:max-w-md">
+                    {groups.map(({ status, label, courses }) => (
+                        <TabsTrigger key={status} value={status} className="min-w-0 gap-1 px-1 text-xs sm:text-sm">
+                            {label}
+                            {!isLoading && !error && (
+                                <span className="rounded-full bg-muted px-1.5 text-xs tabular-nums text-foreground">
+                                    {courses.length}
+                                </span>
+                            )}
+                        </TabsTrigger>
+                    ))}
                 </TabsList>
 
-                <TabsContent value={EnrollmentStatus.STUDYING}>
-                    {renderCourseGrid(studyingCourses, "No courses currently being studied")}
-                </TabsContent>
-
-                <TabsContent value={EnrollmentStatus.UPCOMING}>
-                    {renderCourseGrid(upcomingCourses, "No upcoming courses")}
-                </TabsContent>
-
-                <TabsContent value={EnrollmentStatus.DONE}>
-                    {renderCourseGrid(doneCourses, "No completed courses yet")}
-                </TabsContent>
+                {groups.map(({ status, empty, courses }) => (
+                    <TabsContent key={status} value={status} aria-busy={isLoading}>
+                        {isLoading ? (
+                            <div role="status" className="grid gap-4 lg:grid-cols-2">
+                                <span className="sr-only">Loading courses</span>
+                                <Skeleton className="h-48 rounded-xl" />
+                                <Skeleton className="h-48 rounded-xl" />
+                            </div>
+                        ) : error ? (
+                            <div className="rounded-xl border bg-card p-5">
+                                <p role="alert" className="text-sm font-medium">Couldn&apos;t load your courses.</p>
+                                <Button variant="outline" size="sm" className="mt-3" onClick={() => void fetchEnrolledCourses()}>
+                                    Try again
+                                </Button>
+                            </div>
+                        ) : courses.length === 0 ? (
+                            <div className="flex items-center gap-3 rounded-xl border bg-card p-5">
+                                <BookOpen className="size-5 shrink-0 text-primary" aria-hidden="true" />
+                                <p className="text-sm font-medium">{empty}</p>
+                            </div>
+                        ) : (
+                            <ul className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+                                {courses.map((course) => (
+                                    <li key={course.id} className="min-w-0">
+                                        <CourseCard course={course} />
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </TabsContent>
+                ))}
             </Tabs>
         </div>
     );
-};
-
-export default CoursesPage;
+}

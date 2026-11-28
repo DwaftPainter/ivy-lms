@@ -66,7 +66,7 @@ describe("student-assignments domain rules", () => {
         assert.equal(submittedLate.todoBucket, null);
     });
 
-    it("maps row presentation labels for pending, draft, writing result, and non-writing graded", () => {
+    it("maps row presentation labels for pending, draft, graded results, and submitted awaiting grade", () => {
         const notStarted = classifyAssignment(makeAssignment(), NOW_MS);
         const inProgress = classifyAssignment(
             makeAssignment({ submission: { id: "s1", status: SubmissionStatus.PENDING } }),
@@ -88,11 +88,20 @@ describe("student-assignments domain rules", () => {
             }),
             NOW_MS
         );
+        const submittedPendingGrade = classifyAssignment(
+            makeAssignment({
+                skill: IeltsSkill.SPEAKING,
+                submissionStatus: SubmissionStatus.SUBMITTED,
+                submission: { id: "s4", status: SubmissionStatus.SUBMITTED }
+            }),
+            NOW_MS
+        );
 
-        assert.equal(getRowPresentation(notStarted).actionLabel, "Open assignment");
-        assert.equal(getRowPresentation(inProgress).actionLabel, "Resume assignment");
-        assert.equal(getRowPresentation(writingResult).actionLabel, "View result");
-        assert.equal(getRowPresentation(readingGraded).actionLabel, "View submission");
+        assert.equal(getRowPresentation(notStarted).actionLabel, "Start");
+        assert.equal(getRowPresentation(inProgress).actionLabel, "Continue");
+        assert.equal(getRowPresentation(writingResult).actionLabel, "View results");
+        assert.equal(getRowPresentation(readingGraded).actionLabel, "View results");
+        assert.equal(getRowPresentation(submittedPendingGrade).actionLabel, "View submission");
     });
 
     it("formats scores preferring bandScore over raw score", () => {

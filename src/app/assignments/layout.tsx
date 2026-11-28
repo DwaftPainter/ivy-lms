@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { PRIVATE_ROBOTS } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -9,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function AssignmentsLayout({ children }: { children: React.ReactNode }) {
-    return children;
+    return <Suspense fallback={<p className="sr-only" role="status">Loading assignments</p>}>{children}</Suspense>;
 }

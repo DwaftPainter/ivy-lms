@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
-import { Play, Pause, Volume2, Headphones, BookOpen } from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Play, Pause, Volume2, Headphones, BookOpen, RotateCcw } from "lucide-react";
 
 interface SectionContentProps {
     audioUrl?: string;
@@ -20,37 +21,90 @@ export function SectionContent({ audioUrl, passage, imageUrl, title }: SectionCo
     const [currentTime, setCurrentTime] = useState(0);
     const [duration, setDuration] = useState(0);
     const [volume, setVolume] = useState(80);
+    const [audioStatus, setAudioStatus] = useState<"loading" | "ready" | "error">("loading");
+    const [audioError, setAudioError] = useState<string | null>(null);
     const audioRef = useRef<HTMLAudioElement | null>(null);
 
+    const initAudio = useCallback((url: string) => {
+        audioRef.current?.pause();
+        const audio = new Audio(url);
+        audio.volume = volume / 100;
+        audioRef.current = audio;
+
+        const handleLoadStart = () => {
+            setAudioStatus("loading");
+            setAudioError(null);
+        };
+        const handleReady = () => {
+            setDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
+            setAudioStatus("ready");
+            setAudioError(null);
+        };
+        const handleTimeUpdate = () => {
+            setCurrentTime(audio.currentTime || 0);
+        };
+        const handleEnded = () => {
+            setIsPlaying(false);
+        };
+        const handleError = () => {
+            setIsPlaying(false);
+            setAudioStatus("error");
+            setAudioError("Could not load audio. Check your connection and try again.");
+        };
+
+        audio.addEventListener("loadstart", handleLoadStart);
+        audio.addEventListener("loadedmetadata", handleReady);
+        audio.addEventListener("canplay", handleReady);
+        audio.addEventListener("timeupdate", handleTimeUpdate);
+        audio.addEventListener("ended", handleEnded);
+        audio.addEventListener("error", handleError);
+
+        return () => {
+            audio.removeEventListener("loadstart", handleLoadStart);
+            audio.removeEventListener("loadedmetadata", handleReady);
+            audio.removeEventListener("canplay", handleReady);
+            audio.removeEventListener("timeupdate", handleTimeUpdate);
+            audio.removeEventListener("ended", handleEnded);
+            audio.removeEventListener("error", handleError);
+            audio.pause();
+            audioRef.current = null;
+        };
+    }, [volume]);
+
     useEffect(() => {
-        if (audioUrl) {
-            audioRef.current = new Audio(audioUrl);
-            audioRef.current.addEventListener("loadedmetadata", () => {
-                setDuration(audioRef.current?.duration || 0);
-            });
-            audioRef.current.addEventListener("timeupdate", () => {
-                setCurrentTime(audioRef.current?.currentTime || 0);
-            });
-            audioRef.current.addEventListener("ended", () => {
-                setIsPlaying(false);
-            });
+        if (!audioUrl) return;
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setIsPlaying(false);
+        setCurrentTime(0);
+        setDuration(0);
+        setAudioStatus("loading");
+        setAudioError(null);
+        return initAudio(audioUrl);
+    }, [audioUrl, initAudio]);
 
-            return () => {
-                audioRef.current?.pause();
-                audioRef.current = null;
-            };
+    const togglePlay = async () => {
+        if (!audioRef.current || audioStatus === "error") return;
+        if (isPlaying) {
+            audioRef.current.pause();
+            setIsPlaying(false);
+            return;
         }
-    }, [audioUrl]);
+        try {
+            await audioRef.current.play();
+            setIsPlaying(true);
+            setAudioError(null);
+        } catch {
+            setIsPlaying(false);
+            setAudioStatus("error");
+            setAudioError("Audio playback was blocked or unavailable. Try again.");
+        }
+    };
 
-    const togglePlay = () => {
-        if (audioRef.current) {
-            if (isPlaying) {
-                audioRef.current.pause();
-            } else {
-                audioRef.current.play();
-            }
-            setIsPlaying(!isPlaying);
-        }
+    const handleRetryAudio = () => {
+        if (!audioUrl) return;
+        setAudioStatus("loading");
+        setAudioError(null);
+        audioRef.current?.load();
     };
 
     const handleSeek = (value: number[]) => {
@@ -88,46 +142,63 @@ export function SectionContent({ audioUrl, passage, imageUrl, title }: SectionCo
             <CardContent className="space-y-4">
                 {/* Audio Player */}
                 {audioUrl && (
-                    <div className="bg-muted/50 rounded-lg p-4 space-y-3">
-                        <div className="flex items-center gap-3">
-                            <Button
-                                variant="outline"
-                                size="icon"
-                                onClick={togglePlay}
-                                aria-label={isPlaying ? "Pause section audio" : "Play section audio"}
-                                className="h-10 w-10 shrink-0"
-                            >
-                                {isPlaying ? (
-                                    <Pause className="h-4 w-4" aria-hidden="true" />
-                                ) : (
-                                    <Play className="h-4 w-4 ml-0.5" aria-hidden="true" />
-                                )}
-                            </Button>
-                            <div className="flex-1">
-                                <Slider
-                                    value={[currentTime]}
-                                    max={duration || 100}
-                                    step={1}
-                                    aria-label="Section audio progress"
-                                    onValueChange={handleSeek}
-                                    className="w-full"
-                                />
-                            </div>
-                            <span className="text-sm text-muted-foreground min-w-[80px] text-right">
-                                {formatTime(currentTime)} / {formatTime(duration)}
-                            </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <Volume2 className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                            <Slider
-                                value={[volume]}
-                                max={100}
-                                step={1}
-                                aria-label="Section audio volume"
-                                onValueChange={handleVolumeChange}
-                                className="w-24"
-                            />
-                        </div>
+                    <div className="bg-muted/50 rounded-lg p-4 flex flex-col gap-3">
+                        {audioError ? (
+                            <Alert variant="destructive">
+                                <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+                                    <span>{audioError}</span>
+                                    <Button type="button" variant="outline" size="sm" onClick={handleRetryAudio}>
+                                        <RotateCcw className="size-3.5" aria-hidden="true" />
+                                        Retry audio
+                                    </Button>
+                                </AlertDescription>
+                            </Alert>
+                        ) : (
+                            <>
+                                <div className="flex items-center gap-3">
+                                    <Button
+                                        variant="outline"
+                                        size="icon"
+                                        onClick={togglePlay}
+                                        disabled={audioStatus === "loading" && duration === 0}
+                                        aria-label={isPlaying ? "Pause section audio" : "Play section audio"}
+                                        className="h-10 w-10 shrink-0"
+                                    >
+                                        {isPlaying ? (
+                                            <Pause className="h-4 w-4" aria-hidden="true" />
+                                        ) : (
+                                            <Play className="h-4 w-4 ml-0.5" aria-hidden="true" />
+                                        )}
+                                    </Button>
+                                    <div className="flex-1 min-w-0">
+                                        <Slider
+                                            value={[currentTime]}
+                                            max={duration || 100}
+                                            step={1}
+                                            aria-label="Section audio progress"
+                                            onValueChange={handleSeek}
+                                            className="w-full"
+                                        />
+                                    </div>
+                                    <span className="text-sm text-muted-foreground min-w-[80px] text-right tabular-nums">
+                                        {audioStatus === "loading" && duration === 0
+                                            ? "Loading..."
+                                            : `${formatTime(currentTime)} / ${formatTime(duration)}`}
+                                    </span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <Volume2 className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                                    <Slider
+                                        value={[volume]}
+                                        max={100}
+                                        step={1}
+                                        aria-label="Section audio volume"
+                                        onValueChange={handleVolumeChange}
+                                        className="w-24"
+                                    />
+                                </div>
+                            </>
+                        )}
                     </div>
                 )}
 
@@ -149,10 +220,10 @@ export function SectionContent({ audioUrl, passage, imageUrl, title }: SectionCo
                 {passage && (
                     <div className="bg-muted/30 rounded-lg p-4">
                         <div className="flex items-center gap-2 mb-2 text-sm text-muted-foreground">
-                            <BookOpen className="h-4 w-4" />
+                            <BookOpen className="h-4 w-4" aria-hidden="true" />
                             <span>Reading Material</span>
                         </div>
-                        <div className="prose prose-sm max-w-none text-foreground whitespace-pre-wrap">
+                        <div className="prose prose-sm max-w-none max-h-[360px] overflow-y-auto pr-1 text-foreground whitespace-pre-wrap leading-relaxed [overflow-wrap:anywhere] lg:max-h-[460px]">
                             {passage}
                         </div>
                     </div>

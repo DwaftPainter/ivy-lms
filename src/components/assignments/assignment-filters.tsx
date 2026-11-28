@@ -10,6 +10,7 @@ import {
     SelectTrigger,
     SelectValue
 } from "@/components/ui/select";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { IeltsSkill } from "@/generated/prisma/enums";
 import { IELTS_SKILL_LABELS } from "@/lib/ielts-badges";
 import type { StatusFilterValue } from "@/lib/student-assignments";
@@ -23,8 +24,37 @@ interface AssignmentFiltersBarProps {
     onStatusChange: (value: StatusFilterValue) => void;
     skillFilter: string;
     onSkillChange: (value: string) => void;
+    courseFilter: string;
+    courseOptions: [string, string][];
+    onCourseChange: (value: string) => void;
     hasActiveFilters: boolean;
     onReset: () => void;
+    totalCount: number;
+    todoCount: number;
+    completedCount: number;
+    filteredCount: number;
+}
+
+type QuickTabValue = "all" | "todo" | "completed";
+
+function getQuickTab(statusFilter: StatusFilterValue): QuickTabValue {
+    if (
+        statusFilter === "todo" ||
+        statusFilter === "overdue" ||
+        statusFilter === "in_progress" ||
+        statusFilter === "not_started"
+    ) {
+        return "todo";
+    }
+    if (
+        statusFilter === "completed" ||
+        statusFilter === "submitted" ||
+        statusFilter === "graded" ||
+        statusFilter === "returned"
+    ) {
+        return "completed";
+    }
+    return "all";
 }
 
 export function AssignmentFiltersBar({
@@ -34,13 +64,41 @@ export function AssignmentFiltersBar({
     onStatusChange,
     skillFilter,
     onSkillChange,
+    courseFilter,
+    courseOptions,
+    onCourseChange,
     hasActiveFilters,
-    onReset
+    onReset,
+    totalCount,
+    todoCount,
+    completedCount,
+    filteredCount
 }: AssignmentFiltersBarProps) {
+    const activeTab = getQuickTab(statusFilter);
+
     return (
-        <section aria-label="Filter assignments">
+        <section aria-label="Filter assignments" className="flex flex-col gap-4">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <Tabs
+                    value={activeTab}
+                    onValueChange={(value) => onStatusChange(value as QuickTabValue)}
+                >
+                    <TabsList className="grid w-full max-w-md grid-cols-3">
+                        <TabsTrigger value="all">All ({totalCount})</TabsTrigger>
+                        <TabsTrigger value="todo">To do ({todoCount})</TabsTrigger>
+                        <TabsTrigger value="completed">Completed ({completedCount})</TabsTrigger>
+                    </TabsList>
+                </Tabs>
+                {hasActiveFilters && (
+                    <p className="text-xs text-muted-foreground tabular-nums">
+                        Showing {filteredCount} of {totalCount}{" "}
+                        {totalCount === 1 ? "assignment" : "assignments"}
+                    </p>
+                )}
+            </div>
+
             <Card className="bg-muted/25 p-3.5 shadow-xs sm:p-4">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+                <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
                     <div className="relative flex-1 min-w-0">
                         <Search
                             className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
@@ -68,6 +126,23 @@ export function AssignmentFiltersBar({
 
                     <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
                         <Select
+                            value={courseFilter || "all"}
+                            onValueChange={(value) => onCourseChange(value === "all" ? "" : value)}
+                        >
+                            <SelectTrigger aria-label="Filter by course" className="col-span-2 w-full min-w-0 bg-background sm:w-44">
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="all">All courses</SelectItem>
+                                {courseFilter && !courseOptions.some(([id]) => id === courseFilter) && (
+                                    <SelectItem value={courseFilter}>Selected course</SelectItem>
+                                )}
+                                {courseOptions.map(([id, title]) => (
+                                    <SelectItem key={id} value={id}>{title}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                        <Select
                             value={statusFilter}
                             onValueChange={(value) => onStatusChange(value as StatusFilterValue)}
                         >
@@ -80,6 +155,7 @@ export function AssignmentFiltersBar({
                                 <SelectItem value="overdue">Overdue</SelectItem>
                                 <SelectItem value="in_progress">In progress</SelectItem>
                                 <SelectItem value="not_started">Not started</SelectItem>
+                                <SelectItem value="completed">Completed (all)</SelectItem>
                                 <SelectItem value="submitted">Submitted</SelectItem>
                                 <SelectItem value="graded">Graded</SelectItem>
                                 <SelectItem value="returned">Returned</SelectItem>

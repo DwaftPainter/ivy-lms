@@ -55,6 +55,15 @@ export function IvyAgent() {
     }, [open]);
 
     useEffect(() => {
+        const media = window.matchMedia("(min-width: 768px)");
+        const closeOnMobile = (event: MediaQueryListEvent) => {
+            if (!event.matches) setOpen(false);
+        };
+        media.addEventListener("change", closeOnMobile);
+        return () => media.removeEventListener("change", closeOnMobile);
+    }, []);
+
+    useEffect(() => {
         if (transcript.current) {
             transcript.current.scrollTop = transcript.current.scrollHeight;
         }
@@ -214,44 +223,46 @@ export function IvyAgent() {
                         role="log"
                         aria-label="Conversation"
                         tabIndex={0}
-                        className="min-h-0 flex-1 overflow-y-auto px-4 py-4 focus-visible:outline-none"
+                        className="min-h-0 flex-1 overflow-y-auto px-4 py-4 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-muted-foreground/50 focus-visible:outline-none"
                     >
                         {messages.length === 0 ? (
-                            <div className="flex min-h-full flex-col items-center justify-center px-2 py-6 text-center">
-                                <div className="mb-3 flex size-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/8 text-primary">
-                                    <Sparkles className="size-5" aria-hidden="true" />
-                                </div>
-                                <h3 className="text-base font-semibold tracking-tight text-foreground">
-                                    Welcome to IVY Agent
-                                </h3>
-                                <p className="mt-1 max-w-[32ch] text-xs leading-relaxed text-muted-foreground">
-                                    Ask anything about IELTS practice or how to navigate IVY LMS
-                                </p>
+                            <div className="flex min-h-full flex-col px-2 py-4 text-center">
+                                <div className="my-auto flex w-full flex-col items-center">
+                                    <div className="mb-3 flex size-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/8 text-primary">
+                                        <Sparkles className="size-5" aria-hidden="true" />
+                                    </div>
+                                    <h3 className="text-base font-semibold tracking-tight text-foreground">
+                                        Welcome to IVY Agent
+                                    </h3>
+                                    <p className="mt-1 max-w-[32ch] text-xs leading-relaxed text-muted-foreground">
+                                        Ask anything about IELTS practice or how to navigate IVY LMS
+                                    </p>
 
-                                <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-                                    {SUGGESTED_PROMPTS.map((item) => {
-                                        const Icon = item.icon;
-                                        return (
-                                            <button
-                                                key={item.label}
-                                                type="button"
-                                                disabled={pending}
-                                                onClick={() => void sendContent(item.prompt)}
-                                                className="inline-flex items-center gap-1.5 rounded-full border border-border/90 bg-muted/35 px-3 py-1.5 text-xs font-medium text-foreground shadow-2xs transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50"
-                                            >
-                                                <Icon
-                                                    className="size-3.5 shrink-0 text-muted-foreground"
-                                                    aria-hidden="true"
-                                                />
-                                                <span>{item.label}</span>
-                                            </button>
-                                        );
-                                    })}
-                                </div>
+                                    <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+                                        {SUGGESTED_PROMPTS.map((item) => {
+                                            const Icon = item.icon;
+                                            return (
+                                                <button
+                                                    key={item.label}
+                                                    type="button"
+                                                    disabled={pending}
+                                                    onClick={() => void sendContent(item.prompt)}
+                                                    className="inline-flex items-center gap-1.5 rounded-full border border-border/90 bg-muted/35 px-3 py-1.5 text-xs font-medium text-foreground shadow-2xs transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50"
+                                                >
+                                                    <Icon
+                                                        className="size-3.5 shrink-0 text-muted-foreground"
+                                                        aria-hidden="true"
+                                                    />
+                                                    <span>{item.label}</span>
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
 
-                                <p className="mt-6 text-[11px] text-muted-foreground/80">
-                                    Keep personal information out of the chat.
-                                </p>
+                                    <p className="mt-6 text-[11px] text-muted-foreground/80">
+                                        Keep personal information out of the chat.
+                                    </p>
+                                </div>
                             </div>
                         ) : (
                             <div className="space-y-3">
