@@ -50,11 +50,11 @@ export function NavUser({
                     <DropdownMenuTrigger asChild>
                         <SidebarMenuButton
                             size="lg"
-                            className="hover:bg-background/70 data-[state=open]:bg-background data-[state=open]:text-foreground data-[state=open]:shadow-xs"
+                            className="hover:bg-background/70 data-[state=open]:bg-background data-[state=open]:text-foreground data-[state=open]:shadow-xs dark:hover:bg-sidebar-accent dark:data-[state=open]:bg-sidebar-accent dark:data-[state=open]:text-sidebar-accent-foreground"
                         >
                             <Avatar className="h-8 w-8 rounded-lg">
                                 <AvatarImage src={user.avatarUrl ?? ""} alt={fullName} />
-                                <AvatarFallback className="rounded-lg bg-primary/10 text-xs font-medium text-primary">
+                                <AvatarFallback className="rounded-lg bg-primary/10 text-xs font-medium text-primary dark:text-red-400">
                                     {initials}
                                 </AvatarFallback>
                             </Avatar>
@@ -79,7 +79,7 @@ export function NavUser({
                             <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                                 <Avatar className="h-8 w-8 rounded-lg">
                                     <AvatarImage src={user?.avatarUrl ?? ""} alt={fullName} />
-                                    <AvatarFallback className="rounded-lg bg-primary/10 text-xs font-medium text-primary">
+                                    <AvatarFallback className="rounded-lg bg-primary/10 text-xs font-medium text-primary dark:text-red-400">
                                         {initials}
                                     </AvatarFallback>
                                 </Avatar>

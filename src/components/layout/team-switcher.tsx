@@ -18,7 +18,7 @@ const TeamSwitcher = ({ homeUrl = "/" }: TeamSwitcherProps) => {
                     asChild
                     size="lg"
                     tooltip="IVY LMS"
-                    className="hover:bg-background/70 active:bg-background/80"
+                    className="hover:bg-background/70 active:bg-background/80 dark:hover:bg-sidebar-accent dark:active:bg-sidebar-accent"
                 >
                     <Link
                         href={homeUrl}

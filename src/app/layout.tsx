@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/providers/AuthProvider";
+import { ThemeProvider } from "@/providers/ThemeProvider";
 import { Toaster } from "@/components/ui/sonner";
 import {
     getSiteUrl,
@@ -60,7 +61,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-    themeColor: "#a52222",
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#a52222" },
+        { media: "(prefers-color-scheme: dark)", color: "#141416" }
+    ],
     width: "device-width",
     initialScale: 1
 };
@@ -71,12 +75,19 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en">
+        <html lang="en" suppressHydrationWarning>
             <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-                <AuthProvider>
-                    {children}
-                    <Toaster position="top-right" />
-                </AuthProvider>
+                <ThemeProvider
+                    attribute="class"
+                    defaultTheme="system"
+                    enableSystem
+                    disableTransitionOnChange
+                >
+                    <AuthProvider>
+                        {children}
+                        <Toaster position="top-right" />
+                    </AuthProvider>
+                </ThemeProvider>
             </body>
         </html>
     );
