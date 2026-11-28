@@ -172,7 +172,7 @@ function Sidebar({
                     data-sidebar="sidebar"
                     data-slot="sidebar"
                     data-mobile="true"
-                    className="bg-background text-foreground w-(--sidebar-width) p-0"
+                    className="bg-background rounded-r-md text-foreground w-(--sidebar-width) p-0"
                     style={
                         {
                             "--sidebar-width": SIDEBAR_WIDTH_MOBILE
@@ -276,8 +276,7 @@ function SidebarTrigger({ className, onClick, ref, ...props }: React.ComponentPr
             }}
             {...props}
         >
-            <MenuIcon className="size-4 md:hidden" aria-hidden="true" />
-            <PanelLeftIcon className="hidden size-4 md:block" aria-hidden="true" />
+            <PanelLeftIcon className="size-4" aria-hidden="true" />
         </Button>
     );
 }

@@ -214,7 +214,7 @@ export function IvyAgent() {
                         role="log"
                         aria-label="Conversation"
                         tabIndex={0}
-                        className="min-h-0 flex-1 overflow-y-auto px-4 py-4 focus-visible:outline-none"
+                        className="min-h-0 flex-1 overflow-y-auto px-4 py-4 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-muted-foreground/50 focus-visible:outline-none"
                     >
                         {messages.length === 0 ? (
                             <div className="flex min-h-full flex-col items-center justify-center px-2 py-6 text-center">
