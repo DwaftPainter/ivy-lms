@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 import { Question } from "@/store/assignment-session.store";
 import { Mic, Square, Play, Pause, RotateCcw } from "lucide-react";
@@ -32,14 +34,17 @@ export function SpeakingQuestion({
     const [isRecording, setIsRecording] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
     const [recordingTime, setRecordingTime] = useState(0);
-    const [audioUrl, setAudioUrl] = useState<string | null>(answer || null);
+    const [recordedUrl, setRecordedUrl] = useState<string | null>(null);
+    const [cleared, setCleared] = useState(false);
     const [isUploading, setIsUploading] = useState(false);
-    const [_uploadProgress, setUploadProgress] = useState(0);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const mediaRecorderRef = useRef<MediaRecorder | null>(null);
     const audioChunksRef = useRef<Blob[]>([]);
     const audioRef = useRef<HTMLAudioElement | null>(null);
     const timerRef = useRef<NodeJS.Timeout | null>(null);
     const { startTimer, pauseTimer, tickTimer } = useAssignmentSessionStore();
+
+    const audioUrl = cleared ? recordedUrl : recordedUrl || answer || null;
 
     useEffect(() => {
         if (isRecording) {
@@ -76,11 +81,24 @@ export function SpeakingQuestion({
     }, [recordingTime, partTimeLimit, isRecording, stopRecording]);
 
     const startRecording = async () => {
+        setErrorMessage(null);
+        if (
+            typeof navigator === "undefined" ||
+            !navigator.mediaDevices?.getUserMedia ||
+            typeof MediaRecorder === "undefined"
+        ) {
+            const msg =
+                "Microphone recording is not supported in this browser or context. Use HTTPS or a supported browser.";
+            setErrorMessage(msg);
+            toast.error(msg);
+            return;
+        }
         try {
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            const mediaRecorder = new MediaRecorder(stream, {
-                mimeType: "audio/webm;codecs=opus"
-            });
+            const preferredMimeType = "audio/webm;codecs=opus";
+            const mediaRecorder = MediaRecorder.isTypeSupported(preferredMimeType)
+                ? new MediaRecorder(stream, { mimeType: preferredMimeType })
+                : new MediaRecorder(stream);
             mediaRecorderRef.current = mediaRecorder;
             audioChunksRef.current = [];
 
@@ -95,7 +113,7 @@ export function SpeakingQuestion({
 
                 // Upload to Cloudinary
                 setIsUploading(true);
-                setUploadProgress(0);
+                setErrorMessage(null);
 
                 try {
                     const result = await uploadAudio(
@@ -104,15 +122,17 @@ export function SpeakingQuestion({
                         assignmentId ? `student-audio/${assignmentId}` : "student-audio"
                     );
 
-                    setAudioUrl(result.url);
+                    setRecordedUrl(result.url);
+                    setCleared(false);
                     onAnswerChange(result.url);
                     toast.success("Recording uploaded successfully");
                 } catch (error) {
                     console.error("Upload error:", error);
-                    toast.error("Failed to upload recording. Please try again.");
+                    const msg = "Failed to upload recording. Please check your connection and re-record.";
+                    setErrorMessage(msg);
+                    toast.error(msg);
                 } finally {
                     setIsUploading(false);
-                    setUploadProgress(0);
                 }
 
                 // Stop all tracks
@@ -127,18 +147,26 @@ export function SpeakingQuestion({
             }
         } catch (error) {
             console.error("Error accessing microphone:", error);
-            toast.error("Could not access microphone. Please check your permissions.");
+            const msg = "Could not access microphone. Please allow microphone permission and try again.";
+            setErrorMessage(msg);
+            toast.error(msg);
         }
     };
 
-    const togglePlayback = () => {
-        if (audioRef.current) {
-            if (isPlaying) {
-                audioRef.current.pause();
-            } else {
-                audioRef.current.play();
-            }
-            setIsPlaying(!isPlaying);
+    const togglePlayback = async () => {
+        if (!audioRef.current) return;
+        if (isPlaying) {
+            audioRef.current.pause();
+            setIsPlaying(false);
+            return;
+        }
+        try {
+            await audioRef.current.play();
+            setIsPlaying(true);
+            setErrorMessage(null);
+        } catch {
+            setIsPlaying(false);
+            setErrorMessage("Could not play back recording.");
         }
     };
 
@@ -147,7 +175,9 @@ export function SpeakingQuestion({
     };
 
     const rerecord = () => {
-        setAudioUrl(null);
+        setRecordedUrl(null);
+        setCleared(true);
+        setErrorMessage(null);
         onAnswerChange("");
         setRecordingTime(0);
         toast.info("Previous recording cleared. You can now re-record.");
@@ -170,23 +200,29 @@ export function SpeakingQuestion({
                     <p className="text-sm text-muted-foreground">Time limit: {formatTime(partTimeLimit)}</p>
                 )}
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="flex flex-col gap-6">
+                {errorMessage && (
+                    <Alert variant="destructive">
+                        <AlertDescription>{errorMessage}</AlertDescription>
+                    </Alert>
+                )}
+
                 {/* Recording Controls */}
                 <div className="flex flex-col items-center gap-4">
                     {/* Timer Display */}
                     {isRecording && (
-                        <div className="text-4xl font-mono font-bold text-destructive">
+                        <div className="text-4xl font-mono font-bold text-destructive tabular-nums">
                             {formatTime(recordingTime)}
                         </div>
                     )}
 
-                    {/* Upload Progress
+                    {/* Upload Progress */}
                     {isUploading && (
-                        <div className="flex flex-col items-center gap-2">
-                            <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                            <p className="text-sm text-muted-foreground">Uploading to Cloud...</p>
+                        <div className="flex flex-col items-center gap-2" role="status" aria-live="polite">
+                            <Spinner className="size-8 text-primary" aria-hidden="true" />
+                            <p className="text-sm text-muted-foreground">Uploading recording...</p>
                         </div>
-                    )} */}
+                    )}
 
                     {/* Main Recording Button */}
                     {!audioUrl && !isUploading ? (

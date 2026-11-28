@@ -9,9 +9,10 @@ import { ChevronDown, ChevronUp, CheckCircle2, Circle } from "lucide-react";
 
 interface QuestionSidebarProps {
     isCollapsed?: boolean;
+    onSelectQuestion?: () => void;
 }
 
-export function QuestionSidebar({ isCollapsed }: QuestionSidebarProps) {
+export function QuestionSidebar({ isCollapsed, onSelectQuestion }: QuestionSidebarProps) {
     const {
         parts,
         currentPartIndex,
@@ -20,20 +21,13 @@ export function QuestionSidebar({ isCollapsed }: QuestionSidebarProps) {
         goToQuestion
     } = useAssignmentSessionStore();
 
-    const [expandedParts, setExpandedParts] = useState<Set<number>>(
-        new Set([currentPartIndex])
-    );
+    const [toggledParts, setToggledParts] = useState<Record<number, boolean>>({});
 
-    const togglePart = (index: number) => {
-        setExpandedParts((prev) => {
-            const newSet = new Set(prev);
-            if (newSet.has(index)) {
-                newSet.delete(index);
-            } else {
-                newSet.add(index);
-            }
-            return newSet;
-        });
+    const togglePart = (index: number, currentExpanded: boolean) => {
+        setToggledParts((prev) => ({
+            ...prev,
+            [index]: !currentExpanded
+        }));
     };
 
     const isQuestionAnswered = (questionId: string) => {
@@ -71,7 +65,7 @@ export function QuestionSidebar({ isCollapsed }: QuestionSidebarProps) {
                 <ScrollArea className="h-[calc(100vh-200px)]">
                     <div className="px-4 pb-4 space-y-2">
                         {parts.map((part, partIndex) => {
-                            const isExpanded = expandedParts.has(partIndex);
+                            const isExpanded = toggledParts[partIndex] ?? currentPartIndex === partIndex;
                             const isActive = currentPartIndex === partIndex;
 
                             return (
@@ -83,16 +77,18 @@ export function QuestionSidebar({ isCollapsed }: QuestionSidebarProps) {
                                     )}
                                 >
                                     <button
-                                        onClick={() => togglePart(partIndex)}
+                                        type="button"
+                                        onClick={() => togglePart(partIndex, isExpanded)}
+                                        aria-expanded={isExpanded}
                                         className={cn(
                                             "w-full px-3 py-2 flex items-center justify-between text-left",
-                                            "hover:bg-muted/50 transition-colors",
+                                            "hover:bg-muted/50 transition-colors focus-visible:outline-2 focus-visible:outline-ring",
                                             isActive && "bg-card"
                                         )}
                                     >
                                         <div className="flex-1 min-w-0">
                                             <p className={cn(
-                                                "font-medium text-sm",
+                                                "font-medium text-sm truncate",
                                                 isActive ? "text-foreground" : "text-muted-foreground"
                                             )}>
                                                 {part.title}
@@ -103,16 +99,16 @@ export function QuestionSidebar({ isCollapsed }: QuestionSidebarProps) {
                                         </div>
                                         <div className="flex items-center gap-1">
                                             {isExpanded ? (
-                                                <ChevronUp className="size-4 text-muted-foreground" />
+                                                <ChevronUp className="size-4 text-muted-foreground" aria-hidden="true" />
                                             ) : (
-                                                <ChevronDown className="size-4 text-muted-foreground" />
+                                                <ChevronDown className="size-4 text-muted-foreground" aria-hidden="true" />
                                             )}
                                         </div>
                                     </button>
 
                                     {/* Questions in this part */}
                                     {isExpanded && (
-                                        <div className="px-2 pb-2 space-y-1">
+                                        <div className="flex flex-col gap-1 px-2 pb-2">
                                             {part.questions.map((question, qIndex) => {
                                                 const isCurrent =
                                                     currentPartIndex === partIndex &&
@@ -122,10 +118,16 @@ export function QuestionSidebar({ isCollapsed }: QuestionSidebarProps) {
                                                 return (
                                                     <button
                                                         key={question.id}
-                                                        onClick={() => goToQuestion(partIndex, qIndex)}
+                                                        type="button"
+                                                        onClick={() => {
+                                                            goToQuestion(partIndex, qIndex);
+                                                            onSelectQuestion?.();
+                                                        }}
+                                                        aria-current={isCurrent ? "step" : undefined}
+                                                        aria-label={`Question ${qIndex + 1}, ${part.title}${isAnswered ? ", answered" : ", unanswered"}`}
                                                         className={cn(
                                                             "w-full px-3 py-2 flex items-center gap-2 rounded-md text-left",
-                                                            "transition-colors text-sm",
+                                                            "transition-colors text-sm focus-visible:outline-2 focus-visible:outline-ring",
                                                             isCurrent
                                                                 ? "bg-primary/10 text-primary font-medium"
                                                                 : "hover:bg-muted/50 text-muted-foreground",
@@ -133,9 +135,9 @@ export function QuestionSidebar({ isCollapsed }: QuestionSidebarProps) {
                                                         )}
                                                     >
                                                         {isAnswered ? (
-                                                            <CheckCircle2 className="size-4 text-green-500 shrink-0" />
+                                                            <CheckCircle2 className="size-4 text-green-600 shrink-0" aria-hidden="true" />
                                                         ) : (
-                                                            <Circle className="size-4 shrink-0" />
+                                                            <Circle className="size-4 shrink-0" aria-hidden="true" />
                                                         )}
                                                         <span className="truncate flex-1">
                                                             Question {qIndex + 1}

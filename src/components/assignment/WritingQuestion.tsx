@@ -102,7 +102,7 @@ export function WritingQuestion({
                     placeholder="Fill in this field"
                     disabled={isSubmitted}
                     className={cn(
-                        "min-h-[250px] max-h-[500px] resize-y text-base leading-relaxed",
+                        "min-h-[250px] max-h-[500px] resize-y scroll-mb-28 text-base leading-relaxed",
                         "focus-visible:ring-primary/50 focus-visible:border-primary",
                         "placeholder:text-muted-foreground/50",
                         isSubmitted && "bg-muted/50"
@@ -110,7 +110,7 @@ export function WritingQuestion({
                 />
 
                 {/* Word Count */}
-                <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center justify-between text-sm tabular-nums" aria-live="polite">
                     <span
                         className={cn(
                             "font-medium",
