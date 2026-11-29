@@ -66,14 +66,14 @@ export function WritingQuestion({
     return (
         <div className="space-y-6">
             {/* Question Prompt */}
-            <Card className="border-border">
-                <CardHeader className="pb-3">
-                    <CardTitle className="text-xl font-semibold text-foreground">
-                        Complete the essay
+            <Card className="gap-0 py-0 shadow-md dark:shadow-lg">
+                <CardHeader className="border-b px-4 py-3 sm:px-5">
+                    <CardTitle className="text-sm font-semibold text-foreground">
+                        Writing task
                     </CardTitle>
                 </CardHeader>
-                <CardContent>
-                    <p className="text-muted-foreground leading-relaxed mb-3">{question.prompt}</p>
+                <CardContent className="space-y-4 p-4 sm:p-5">
+                    <p className="max-w-[75ch] wrap-anywhere whitespace-pre-wrap leading-relaxed text-foreground">{question.prompt}</p>
                     {question.imageUrl && (
                         <div className="relative w-full aspect-[16/9] rounded-lg overflow-hidden bg-muted">
                             <Image
@@ -86,7 +86,7 @@ export function WritingQuestion({
                         </div>
                     )}
                     {question.minWords && question.maxWords && (
-                        <p className="text-sm text-muted-foreground mt-4">
+                        <p className="text-sm text-muted-foreground">
                             Write at least {question.minWords} and at most {question.maxWords} words.
                         </p>
                     )}
@@ -94,12 +94,13 @@ export function WritingQuestion({
             </Card>
 
             {/* Answer Area */}
-            <div className="space-y-3">
+            <div className="space-y-3 rounded-xl border bg-card p-4 shadow-md dark:shadow-lg sm:p-5">
+                <label htmlFor="essay-response" className="block text-sm font-semibold">Essay response</label>
                 <Textarea
+                    id="essay-response"
                     value={answer || ""}
                     onChange={handleChange}
-                    aria-label="Essay response"
-                    placeholder="Fill in this field"
+                    placeholder="Write your response here"
                     disabled={isSubmitted}
                     className={cn(
                         "min-h-[250px] max-h-[500px] resize-y scroll-mb-28 text-base leading-relaxed",
@@ -118,7 +119,7 @@ export function WritingQuestion({
                             isOverMaxWords && "text-destructive"
                         )}
                     >
-                        Count: {wordCount}
+                        {wordCount} {wordCount === 1 ? "word" : "words"}
                     </span>
                     {question.minWords && (
                         <span className="text-muted-foreground">Min: {question.minWords}</span>
@@ -137,7 +138,7 @@ export function WritingQuestion({
 
             {/* AI Grading Section - Show after submission */}
             {isSubmitted && (
-                <Card className="border-primary/20 bg-primary/5">
+                <Card className="border-primary/20 bg-primary/5 shadow-md dark:shadow-lg">
                     <CardHeader className="pb-3">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
@@ -202,7 +203,7 @@ export function WritingQuestion({
 
             {/* Teacher Comments Section */}
             {teacherFeedback && (
-                <Card className="bg-muted/30 border-border">
+                <Card className="bg-muted/30 border-border shadow-md dark:shadow-lg">
                     <CardHeader className="pb-3">
                         <CardTitle className="text-lg font-semibold text-foreground">
                             Teacher&apos;s Comments

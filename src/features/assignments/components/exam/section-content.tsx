@@ -131,15 +131,15 @@ export function SectionContent({ audioUrl, passage, imageUrl, title }: SectionCo
     if (!hasContent) return null;
 
     return (
-        <Card className="border-border mb-6">
-            <CardHeader className="pb-3">
-                <CardTitle className="text-base font-medium flex items-center gap-2">
+        <Card className="gap-0 py-0 shadow-md dark:shadow-lg">
+            <CardHeader className="border-b px-4 py-3 sm:px-5">
+                <CardTitle className="flex items-center gap-2 text-sm font-semibold">
                     {audioUrl && <Headphones className="h-4 w-4" aria-hidden="true" />}
                     {passage && !audioUrl && <BookOpen className="h-4 w-4" aria-hidden="true" />}
-                    {title || (audioUrl ? "Listening Audio" : "Reading Passage")}
+                    {title || (audioUrl ? "Listening audio" : passage ? "Reading passage" : "Task image")}
                 </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 p-4 sm:p-5">
                 {/* Audio Player */}
                 {audioUrl && (
                     <div className="bg-muted/50 rounded-lg p-4 flex flex-col gap-3">
@@ -218,15 +218,9 @@ export function SectionContent({ audioUrl, passage, imageUrl, title }: SectionCo
 
                 {/* Passage Text */}
                 {passage && (
-                    <div className="bg-muted/30 rounded-lg p-4">
-                        <div className="flex items-center gap-2 mb-2 text-sm text-muted-foreground">
-                            <BookOpen className="h-4 w-4" aria-hidden="true" />
-                            <span>Reading Material</span>
-                        </div>
-                        <div className="prose prose-sm max-w-none max-h-[360px] overflow-y-auto pr-1 text-foreground whitespace-pre-wrap leading-relaxed [overflow-wrap:anywhere] lg:max-h-[460px]">
-                            {passage}
-                        </div>
-                    </div>
+                    <p className="max-w-[75ch] wrap-anywhere whitespace-pre-wrap text-sm leading-7 text-foreground sm:text-base">
+                        {passage}
+                    </p>
                 )}
             </CardContent>
         </Card>
