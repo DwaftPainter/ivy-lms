@@ -15,7 +15,7 @@ export function WritingAnalyticsChart({
 }: WritingAnalyticsChartProps) {
     if (!imageUrl) {
         return (
-            <Card className={cn("border-border", className)}>
+            <Card className={cn("border-border shadow-md dark:shadow-lg", className)}>
                 <CardHeader className="pb-3">
                     <CardTitle className="text-lg font-semibold flex items-center gap-2">
                         <TrendingUp className="size-5 text-brand-accent" />
@@ -33,7 +33,7 @@ export function WritingAnalyticsChart({
     }
 
     return (
-        <Card className={cn("border-border", className)}>
+        <Card className={cn("border-border shadow-md dark:shadow-lg", className)}>
             <CardHeader className="pb-3">
                 <CardTitle className="text-lg font-semibold flex items-center gap-2">
                     <TrendingUp className="size-5 text-brand-accent" />

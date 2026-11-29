@@ -27,7 +27,7 @@ export function AssignmentsLoadingSkeleton() {
                     <Skeleton className="h-9 w-full sm:w-40 motion-reduce:animate-none" />
                 </div>
             </Card>
-            <Card className="gap-0 py-0">
+            <Card className="gap-0 py-0 shadow-md dark:shadow-lg">
                 <div className="border-b px-4 py-4 sm:px-6">
                     <Skeleton className="h-6 w-32 motion-reduce:animate-none" />
                 </div>
@@ -58,7 +58,7 @@ export function AssignmentsErrorState({
                     Assignments
                 </h1>
             </header>
-            <Card className="p-6">
+            <Card className="p-6 shadow-md dark:shadow-lg">
                 <div role="alert" className="flex items-start gap-3">
                     <AlertCircle className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden="true" />
                     <div className="space-y-3">
@@ -81,7 +81,7 @@ export function AssignmentsErrorState({
 
 export function AssignmentsEmptyState() {
     return (
-        <Card className="p-6 sm:p-8">
+        <Card className="p-6 shadow-md dark:shadow-lg sm:p-8">
             <div className="flex flex-col items-start gap-4">
                 <div className="space-y-1.5">
                     <h2 className="text-lg font-semibold text-foreground">No assignments yet</h2>
@@ -100,7 +100,7 @@ export function AssignmentsEmptyState() {
 
 export function AssignmentsNoMatchState({ onReset }: { onReset: () => void }) {
     return (
-        <Card className="p-6 sm:p-8">
+        <Card className="p-6 shadow-md dark:shadow-lg sm:p-8">
             <div className="flex flex-col items-start gap-4">
                 <div className="space-y-1.5">
                     <h2 className="text-lg font-semibold text-foreground">
@@ -128,7 +128,7 @@ export function TodoAssignmentsSection({
 }) {
     return (
         <section aria-labelledby="todo-section-heading" className="min-w-0">
-            <Card className="gap-0 border-primary/15 py-0">
+            <Card className="gap-0 border-primary/15 py-0 shadow-md dark:shadow-lg">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-4 sm:px-6">
                     <div className="flex items-center gap-2">
                         <ClipboardList className="size-4 shrink-0 text-brand-accent" aria-hidden="true" />
@@ -189,7 +189,7 @@ export function CompletedAssignmentsSection({ items }: { items: ClassifiedAssign
 
     return (
         <section aria-labelledby="completed-section-heading" className="min-w-0">
-            <Card className="gap-0 py-0">
+            <Card className="gap-0 py-0 shadow-md dark:shadow-lg">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-4 sm:px-6">
                     <div className="flex items-center gap-2">
                         <CheckCircle2

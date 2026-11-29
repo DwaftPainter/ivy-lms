@@ -83,103 +83,104 @@ export function AssignmentExamLayoutShell({ children }: { children: ReactNode })
     return (
         <AuthGuard>
             <>
-                <div className="flex min-h-screen min-w-0 flex-col bg-background">
-                    <header className="sticky top-0 z-50 flex min-h-14 flex-wrap items-center justify-between gap-2 bg-primary px-3 py-2 shadow-md sm:px-4">
-                        <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={handleGoBack}
-                                aria-label="Go back"
-                                className="shrink-0 text-text-secondary hover:bg-white/10 hover:text-text-secondary"
-                            >
-                                <ArrowLeft className="size-5" aria-hidden="true" />
-                            </Button>
-                            <div className="min-w-0 flex items-center gap-2">
-                                <h1 className="min-w-0 truncate text-base font-semibold text-text-secondary sm:text-lg">
-                                    {currentAssignment?.title || "Assignment"}
-                                </h1>
-                                {currentAssignment?.skill && (
-                                    <Badge
-                                        variant="secondary"
-                                        className="hidden shrink-0 sm:inline-flex"
-                                    >
-                                        {getSkillLabel(currentAssignment.skill)}
+                <div className="flex h-dvh min-w-0 flex-col overflow-hidden bg-background">
+                    <header className="relative z-30 shrink-0 border-b bg-card">
+                        <div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-3 py-2 sm:px-6 lg:px-8">
+                            <div className="flex min-w-0 flex-1 basis-full items-center gap-2 sm:basis-auto sm:gap-3">
+                                <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    onClick={handleGoBack}
+                                    aria-label="Go back"
+                                    className="shrink-0"
+                                >
+                                    <ArrowLeft className="size-5" aria-hidden="true" />
+                                </Button>
+                                <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                                    <h1 className="line-clamp-2 min-w-0 wrap-anywhere text-base font-semibold tracking-tight text-foreground sm:text-lg">
+                                        {currentAssignment?.title || "Assignment"}
+                                    </h1>
+                                    {currentAssignment?.skill && (
+                                        <Badge
+                                            variant="secondary"
+                                            className="shrink-0"
+                                        >
+                                            {getSkillLabel(currentAssignment.skill)}
+                                        </Badge>
+                                    )}
+                                </div>
+                            </div>
+
+                            <div className="flex flex-1 flex-wrap items-center gap-1.5 sm:flex-none sm:gap-2">
+                                <ThemeToggle />
+                                <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    onClick={toggleFullscreen}
+                                    aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+                                    className="size-8"
+                                >
+                                    {isFullscreen ? (
+                                        <Minimize2 className="size-4" aria-hidden="true" />
+                                    ) : (
+                                        <Maximize2 className="size-4" aria-hidden="true" />
+                                    )}
+                                </Button>
+
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger asChild>
+                                        <Button
+                                            variant="ghost"
+                                            aria-label="Assignment help"
+                                            className="h-8 gap-1 px-2 sm:px-3"
+                                        >
+                                            <HelpCircle className="size-4" aria-hidden="true" />
+                                            <span className="hidden sm:inline">Help</span>
+                                        </Button>
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent align="end" className="w-56">
+                                        <DropdownMenuItem onSelect={() => setHelpTopic("instructions")}>
+                                            Assignment Instructions
+                                        </DropdownMenuItem>
+                                        <DropdownMenuItem onSelect={() => setHelpTopic("time")}>
+                                            Time Guidelines
+                                        </DropdownMenuItem>
+                                        <DropdownMenuItem onSelect={() => setHelpTopic("criteria")}>
+                                            Grading Criteria
+                                        </DropdownMenuItem>
+                                        <DropdownMenuItem onSelect={() => setHelpTopic("shortcuts")}>
+                                            Navigation Tips
+                                        </DropdownMenuItem>
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+
+                                {isSubmitted ? (
+                                    <Badge className={`ml-auto px-3 py-1 ${STATUS_SURFACE_CLASSES.success}`}>
+                                        <CheckCircle2 className="mr-1 size-4" aria-hidden="true" />
+                                        Submitted
                                     </Badge>
+                                ) : (
+                                    <Button
+                                        size="sm"
+                                        onClick={() => setFinishDialogOpen(true)}
+                                        disabled={!hasAnswers || isSubmitting}
+                                        className="ml-auto"
+                                    >
+                                        {isSubmitting ? (
+                                            <>
+                                                <Spinner data-icon="inline-start" aria-hidden="true" />
+                                                Submitting...
+                                            </>
+                                        ) : (
+                                            "Submit"
+                                        )}
+                                    </Button>
                                 )}
                             </div>
                         </div>
-
-                        <div className="flex shrink-0 flex-wrap items-center gap-1.5 sm:gap-2">
-                            <ThemeToggle variant="header-brand" />
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={toggleFullscreen}
-                                aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-                                className="size-8 text-text-secondary hover:bg-white/10 hover:text-text-secondary"
-                            >
-                                {isFullscreen ? (
-                                    <Minimize2 className="size-4" aria-hidden="true" />
-                                ) : (
-                                    <Maximize2 className="size-4" aria-hidden="true" />
-                                )}
-                            </Button>
-
-                            <DropdownMenu>
-                                <DropdownMenuTrigger asChild>
-                                    <Button
-                                        variant="ghost"
-                                        aria-label="Assignment help"
-                                        className="gap-1 px-2 text-text-secondary hover:bg-white/10 hover:text-text-secondary sm:px-3"
-                                    >
-                                        <HelpCircle className="size-4" aria-hidden="true" />
-                                        <span className="hidden sm:inline">Help</span>
-                                    </Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end" className="w-56">
-                                    <DropdownMenuItem onSelect={() => setHelpTopic("instructions")}>
-                                        Assignment Instructions
-                                    </DropdownMenuItem>
-                                    <DropdownMenuItem onSelect={() => setHelpTopic("time")}>
-                                        Time Guidelines
-                                    </DropdownMenuItem>
-                                    <DropdownMenuItem onSelect={() => setHelpTopic("criteria")}>
-                                        Grading Criteria
-                                    </DropdownMenuItem>
-                                    <DropdownMenuItem onSelect={() => setHelpTopic("shortcuts")}>
-                                        Navigation Tips
-                                    </DropdownMenuItem>
-                                </DropdownMenuContent>
-                            </DropdownMenu>
-
-                            {isSubmitted ? (
-                                <Badge className={`px-3 py-1 ${STATUS_SURFACE_CLASSES.success}`}>
-                                    <CheckCircle2 className="mr-1 size-4" aria-hidden="true" />
-                                    Submitted
-                                </Badge>
-                            ) : (
-                                <Button
-                                    variant="secondary"
-                                    size="sm"
-                                    onClick={() => setFinishDialogOpen(true)}
-                                    disabled={!hasAnswers || isSubmitting}
-                                    className="bg-primary-foreground font-medium text-primary hover:bg-primary-foreground/90"
-                                >
-                                    {isSubmitting ? (
-                                        <>
-                                            <Spinner data-icon="inline-start" aria-hidden="true" />
-                                            Submitting...
-                                        </>
-                                    ) : (
-                                        "Submit"
-                                    )}
-                                </Button>
-                            )}
-                        </div>
                     </header>
 
-                    <main className="min-w-0 flex-1 overflow-auto">{children}</main>
+                    <main className="min-h-0 min-w-0 flex-1 overflow-auto">{children}</main>
 
                     <Dialog open={finishDialogOpen} onOpenChange={setFinishDialogOpen}>
                         <DialogContent>

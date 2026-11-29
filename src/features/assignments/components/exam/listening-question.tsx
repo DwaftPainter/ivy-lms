@@ -191,7 +191,7 @@ export function ListeningQuestion({
 
     // ================= UI =================
     return (
-        <Card className="border-border">
+        <Card className="border-border shadow-md dark:shadow-lg">
             <CardHeader className="pb-3">
                 <CardTitle className="text-lg font-medium leading-relaxed">
                     <span className="text-brand-accent font-semibold mr-2">
