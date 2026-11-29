@@ -47,7 +47,7 @@ export function AssignmentsTab({ assignments, enrolledCourses }: AssignmentsTabP
     const pendingCount = assignments.filter((a) => a.submissionStatus === SubmissionStatus.PENDING).length;
 
     return (
-        <Card className="p-6 border rounded-[12px]">
+        <Card className="p-6 border rounded-[12px] shadow-md dark:shadow-lg">
             <div className="flex items-center justify-between mb-6">
                 <h2 className="text-lg font-semibold text-foreground">All Assignments</h2>
                 <div className="text-sm text-muted-foreground">
