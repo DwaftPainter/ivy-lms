@@ -44,6 +44,7 @@ export function IvyAgent() {
     const composer = useRef<HTMLTextAreaElement>(null);
     const transcript = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState(false);
+    const [closing, setClosing] = useState(false);
     const [expanded, setExpanded] = useState(false);
     const [draft, setDraft] = useState("");
     const [messages, setMessages] = useState<Message[]>([]);
@@ -57,11 +58,20 @@ export function IvyAgent() {
     useEffect(() => {
         const media = window.matchMedia("(min-width: 768px)");
         const closeOnMobile = (event: MediaQueryListEvent) => {
-            if (!event.matches) setOpen(false);
+            if (!event.matches) {
+                setOpen(false);
+                setClosing(false);
+            }
         };
         media.addEventListener("change", closeOnMobile);
         return () => media.removeEventListener("change", closeOnMobile);
     }, []);
+
+    useEffect(() => {
+        if (!closing) return;
+        const timeout = window.setTimeout(() => setClosing(false), 200);
+        return () => window.clearTimeout(timeout);
+    }, [closing]);
 
     useEffect(() => {
         if (transcript.current) {
@@ -69,7 +79,14 @@ export function IvyAgent() {
         }
     }, [messages, open, pending]);
 
+    function show() {
+        setClosing(false);
+        setOpen(true);
+    }
+
     function hide() {
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        setClosing(open && !prefersReducedMotion);
         setOpen(false);
         launcher.current?.focus();
     }
@@ -126,17 +143,23 @@ export function IvyAgent() {
                     open && "border-primary/35 bg-primary/5 text-brand-accent hover:bg-primary/10"
                 )}
                 aria-expanded={open}
-                aria-controls={open ? id : undefined}
-                onClick={() => (open ? hide() : setOpen(true))}
+                aria-controls={open || closing ? id : undefined}
+                onClick={() => (open ? hide() : show())}
             >
                 <Sparkles className="size-3.5 text-brand-accent" aria-hidden="true" />
                 <span>IVY Agent</span>
             </Button>
 
-            {open && (
+            {(open || closing) && (
                 <section
                     id={id}
+                    data-state={open ? "open" : "closed"}
                     aria-labelledby={`${id}-title`}
+                    onAnimationEnd={(event) => {
+                        if (event.target === event.currentTarget && !open) {
+                            setClosing(false);
+                        }
+                    }}
                     onKeyDown={(event) => {
                         if (event.key === "Escape" && !event.nativeEvent.isComposing) {
                             event.stopPropagation();
@@ -144,7 +167,10 @@ export function IvyAgent() {
                         }
                     }}
                     className={cn(
-                        "fixed right-3 bottom-11 z-50 flex flex-col overflow-hidden rounded-2xl border border-border/90 bg-background text-foreground shadow-2xl transition-[width,height] duration-200 motion-reduce:transition-none md:absolute md:right-0 md:bottom-full md:mb-2",
+                        "fixed right-3 bottom-11 z-50 flex origin-bottom-right flex-col overflow-hidden rounded-2xl border border-border/90 bg-background text-foreground shadow-2xl transition-[width,height] duration-200 motion-reduce:transition-none md:absolute md:right-0 md:bottom-full md:mb-2",
+                        "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:slide-in-from-bottom-2 data-[state=open]:duration-200 data-[state=open]:ease-[cubic-bezier(0.16,1,0.3,1)] data-[state=open]:fill-mode-both",
+                        "data-[state=closed]:pointer-events-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:slide-out-to-bottom-2 data-[state=closed]:duration-150 data-[state=closed]:ease-in data-[state=closed]:fill-mode-forwards",
+                        "motion-reduce:animate-none!",
                         expanded
                             ? "h-[min(42rem,calc(100dvh-5rem))] w-[min(32rem,calc(100vw-1.5rem))]"
                             : "h-[min(33rem,calc(100dvh-5rem))] w-[min(24.5rem,calc(100vw-1.5rem))]"
