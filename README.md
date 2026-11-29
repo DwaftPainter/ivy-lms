@@ -91,37 +91,16 @@ Comprehensive documentation is available in the [`docs`](./docs) folder:
 ## Project Structure
 
 ```
-ivy-lms/
-├── src/
-│   ├── app/                 # Next.js App Router
-│   │   ├── (admin)/         # Admin routes (protected)
-│   │   ├── (auth)/          # Auth pages (login, register)
-│   │   ├── (student)/       # Student routes (protected)
-│   │   ├── api/             # REST API routes
-│   │   ├── teacher/         # Teacher routes (protected)
-│   │   ├── layout.tsx       # Root layout
-│   │   └── page.tsx         # Landing page
-│   │
-│   ├── components/          # React components
-│   │   ├── ui/              # shadcn/ui components
-│   │   ├── assignment/      # Assignment components
-│   │   ├── grading/         # Grading components
-│   │   └── layout/          # Layout components
-│   │
-│   ├── lib/                 # Utility libraries
-│   ├── store/               # Zustand stores
-│   ├── config/              # Configuration files
-│   ├── hooks/               # Custom React hooks
-│   ├── enums/               # Application enums
-│   ├── types/               # TypeScript types
-│   ├── constants/           # App constants
-│   └── providers/           # React context providers
-│
-├── prisma/                  # Database schema and migrations
-├── docs/                    # Documentation
-├── public/                  # Static assets
-└── ...config files
+src/
+|-- app/          # Next.js routes, route layouts, metadata, and API handlers
+|-- features/     # Screens, components, stores, and tests owned by a feature
+|-- shared/       # UI primitives, hooks, HTTP helpers, and server infrastructure
+|-- assets/       # Assets imported from source
+|-- generated/    # Generated Prisma client
+`-- proxy.ts      # Entry point for role-based route access
 ```
+
+Use `@/features/<feature>` for feature-owned modules and `@/shared` for shared modules. The top-level `prisma/`, `docs/`, and `public/` directories contain the database schema and migrations, documentation, and public assets.
 
 ---
 

@@ -21,11 +21,11 @@
 - Add accessible `aria-label="Back"` (or `"Go back"`) on the icon-only back button in the builder header as part of making builder controls reachable.
 
 ### Keyboard & Click/Tap Question Insertion (`BLD-03`)
-- **Component Library (`src/components/assignment-builder/component-library.tsx`):**
+- **Component Library (`src/features/assignment-builder/components/component-library.tsx`):**
   - Upgrade library items from plain `<div draggable>` elements into accessible interactive controls that preserve native HTML5 drag-and-drop (`draggable`, `onDragStart`) **and** support keyboard activation (`Enter` / `Space` / button click/tap).
   - Provide an explicit target-section selector (or insert into the currently selected/expanded section, defaulting cleanly to the active/first section when available) and explain clearly when no section exists yet (for question types and passage/audio) so invalid target states are never silent.
   - Clicking/activating `Section` calls `addSection()` and switches/scrolls/focuses meaningfully; activating `Reading Passage` adds a passage to the target section; activating a Question Type calls `addQuestion(targetSectionId, questionType)` and produces the exact same store state as dragging and dropping onto that section.
-- **Builder Canvas (`src/components/assignment-builder/builder-canvas.tsx`):**
+- **Builder Canvas (`src/features/assignment-builder/components/builder-canvas.tsx`):**
   - Replace the drag-only `"Drop question type here"` zone inside each expanded `SectionCard` with an interactive insertion area that keeps drag-and-drop (`onDragOver`/`onDrop`) AND provides an inline click/tap & keyboard `"Add Question"` control (`Select` or `Popover`/menu of `questionTypeConfig` items) wired to `_onAddQuestion(type)`.
   - Also make the `"Click to add passage"` dashed box a semantic `<button>` (not a `div` with `onClick`) and give section/question icon-only buttons meaningful accessible names.
   - After inserting a question (via Library click/keyboard, Canvas inline click/keyboard, or drag-and-drop), select the new question (`selectedId`) and move focus meaningfully to the newly added question card (or announce/highlight it) while preserving question numbering, section expansion, and dirty state.
@@ -33,11 +33,11 @@
 ## 2. Shared Shell Accessibility (`SHELL-01`, `SHELL-02`)
 
 - **`SHELL-01` Header control names:**
-  - `SidebarTrigger` (`src/components/ui/sidebar.tsx`): add `aria-label="Toggle sidebar"`, `aria-expanded` (reflecting `isMobile ? openMobile : open`), and `aria-hidden="true"` on the decorative icon.
-  - `NotificationBell` (`src/components/notifications/notification-bell.tsx`): place `PopoverTrigger asChild` directly on the `<button>` (keeping the `.border-gradient` and unread badge wrapper around it) and provide a dynamic accessible name: `unreadCount > 0 ? \`Notifications (${unreadCount} unread)\` : "Notifications"`, plus `aria-hidden="true"` on the icon and badge text so it isn't announced redundantly. Also name the filter and mark-all-read icon buttons inside the popover if unnamed.
-  - Messages button (`src/components/layout/main-header.tsx`): add `aria-label="Messages"` and `aria-hidden="true"` on `MessageSquareIcon`.
+  - `SidebarTrigger` (`src/shared/ui/sidebar.tsx`): add `aria-label="Toggle sidebar"`, `aria-expanded` (reflecting `isMobile ? openMobile : open`), and `aria-hidden="true"` on the decorative icon.
+  - `NotificationBell` (`src/features/notifications/components/notification-bell.tsx`): place `PopoverTrigger asChild` directly on the `<button>` (keeping the `.border-gradient` and unread badge wrapper around it) and provide a dynamic accessible name: `unreadCount > 0 ? \`Notifications (${unreadCount} unread)\` : "Notifications"`, plus `aria-hidden="true"` on the icon and badge text so it isn't announced redundantly. Also name the filter and mark-all-read icon buttons inside the popover if unnamed.
+  - Messages button (`src/features/portal/components/main-header.tsx`): add `aria-label="Messages"` and `aria-hidden="true"` on `MessageSquareIcon`.
 - **`SHELL-02` Mobile sidebar dismissal and focus restoration:**
-  - Remove `[&>button]:hidden` from mobile `SheetContent` in `src/components/ui/sidebar.tsx` so the Sheet's built-in Close button (`XIcon` + `sr-only` "Close") is visible and keyboard-reachable inside the mobile drawer, and ensure `SidebarHeader` has right clearance (`pr-10` on mobile) so the Close button never overlaps `IVY LMS`.
+  - Remove `[&>button]:hidden` from mobile `SheetContent` in `src/shared/ui/sidebar.tsx` so the Sheet's built-in Close button (`XIcon` + `sr-only` "Close") is visible and keyboard-reachable inside the mobile drawer, and ensure `SidebarHeader` has right clearance (`pr-10` on mobile) so the Close button never overlaps `IVY LMS`.
   - Track the opener element ref in `SidebarContext` (set when `SidebarTrigger` toggles mobile sidebar open) and wire `SheetContent`'s `onCloseAutoFocus` so when the mobile Sheet closes via Close button or `Escape` (and not via route navigation), focus returns cleanly to the `SidebarTrigger` opener button after close.
   - On link click inside mobile `NavMain`, close the mobile sheet cleanly without stealing focus back to the trigger during route navigation.
   - Verify separately on Student, Teacher, and Admin at 390px (and check desktop rail/shortcut `Cmd/Ctrl+B`).

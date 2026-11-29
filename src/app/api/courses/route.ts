@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/shared/server/prisma";
 import type { Prisma } from "@/generated/prisma/client";
 import { StatusCodes } from "http-status-codes";
-import { MESSAGES } from "@/config/message";
+import { MESSAGES } from "@/shared/config/message";
 import { CourseLevel, IeltsSkill } from "@/generated/prisma/enums";
 
 // GET /api/courses - List all courses

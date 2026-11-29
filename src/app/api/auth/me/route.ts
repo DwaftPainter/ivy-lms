@@ -1,9 +1,9 @@
 import jwt from "jsonwebtoken";
-import type { AuthTokenPayload } from "@/types/common";
+import type { AuthTokenPayload } from "@/shared/types/common";
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/shared/server/prisma";
 import { StatusCodes } from "http-status-codes";
-import { MESSAGES } from "@/config/message";
+import { MESSAGES } from "@/shared/config/message";
 
 /**
  * @swagger

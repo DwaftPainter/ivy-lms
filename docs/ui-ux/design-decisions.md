@@ -27,7 +27,7 @@ The [backlog](findings.md) owns the corrections supported by source and runtime,
 
 **Skill and status semantics.** Use the neutral `secondary` Badge variant and a written skill name for IELTS skill badges in portal lists and cards. Calendar colors may distinguish events within the calendar. Provide skill names in the event presentation or details and a labeled legend.
 
-Use `outline` for draft, upcoming or waiting states, `secondary` for in-progress and completed states, and `destructive` for urgent issues that require user action. Retain task-specific wording when it conveys a different next step, such as “Submitted” for a student and “Pending review” for a teacher. Check contrast on the actual background and confirm each state remains understandable without color. Adopt the mapping where the relevant phase touches a badge. [Status comparison](consistency-report.md), [Badge variants](../../src/components/ui/badge.tsx).
+Use `outline` for draft, upcoming or waiting states, `secondary` for in-progress and completed states, and `destructive` for urgent issues that require user action. Retain task-specific wording when it conveys a different next step, such as “Submitted” for a student and “Pending review” for a teacher. Check contrast on the actual background and confirm each state remains understandable without color. Adopt the mapping where the relevant phase touches a badge. [Status comparison](consistency-report.md), [Badge variants](../../src/shared/ui/badge.tsx).
 
 ### D-04
 

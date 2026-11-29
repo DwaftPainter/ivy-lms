@@ -39,7 +39,7 @@ Complete a small, reviewable slice at a time. Keep the application on its existi
 
 - **Status.** Implemented for approved scope (`STU-02`, `D-03`, plus `STU-01` calendar verification).
 - **Scope and prerequisites.** Use passing shell checks and fixtures through enrollment, upcoming work, assigned sessions and submissions. Focus on dashboard, courses, extension, lesson detail and assignment discovery.
-- **Deliverables.** `min-w-0` flex containment fixing 768px lesson detail overflow (`STU-02`) and shared neutral `secondary` IELTS skill badges + status variant helpers in `src/lib/ielts-badges.ts` (`D-03`) applied across lessons, assignments, extension tabs, and course cards.
+- **Deliverables.** `min-w-0` flex containment fixing 768px lesson detail overflow (`STU-02`) and shared neutral `secondary` IELTS skill badges + status variant helpers in `src/shared/lib/ielts-badges.ts` (`D-03`) applied across lessons, assignments, extension tabs, and course cards.
 - **Non-goals.** Enrollment policy, new schedule route, Settings implementation and changes to the assessment engine.
 - **Acceptance and done.** Verified `scrollWidth === 768` at 768px on populated and empty lesson states, plus clean `D-03` badges on `/courses`, `/assignments`, `/extension`, and `/lessons/[id]`.
 - **Regression risks.** Calendar date/time boundaries, grouping of enrollment and assignment statuses, matching lesson IDs, and long titles on narrow screens.

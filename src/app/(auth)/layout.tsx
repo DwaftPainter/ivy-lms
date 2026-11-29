@@ -1,5 +1,5 @@
-import { AuthLayoutShell } from "@/components/layout/portal-shells";
-import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
+import { AuthLayoutShell } from "@/features/auth/components/auth-layout-shell";
+import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/shared/lib/seo";
 
 const siteUrl = getSiteUrl().origin;
 

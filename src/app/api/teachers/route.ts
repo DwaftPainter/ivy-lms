@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/shared/server/prisma";
 import { StatusCodes } from "http-status-codes";
-import { MESSAGES } from "@/config/message";
+import { MESSAGES } from "@/shared/config/message";
 import bcrypt from "bcrypt";
-import { ROLE, AUTH_PROVIDER } from "@/enums";
-import { generateTemporaryPassword } from "@/lib/utils";
+import { ROLE, AUTH_PROVIDER } from "@/features/auth/types";
+import { generateTemporaryPassword } from "@/shared/lib/utils";
 
 // GET /api/teachers - List all teachers
 export async function GET() {
