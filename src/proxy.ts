@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import jwt from "jsonwebtoken";
-import type { AuthTokenPayload } from "@/types/common";
-import { redirectMap } from "./config/auth/role-map";
+import type { AuthTokenPayload } from "@/shared/types/common";
+import { redirectMap } from "./features/auth/config/role-map";
 
 export function proxy(req: NextRequest) {
     const token = req.cookies.get("token");

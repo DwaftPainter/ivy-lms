@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import AuthProvider from "@/providers/AuthProvider";
-import { ThemeProvider } from "@/providers/ThemeProvider";
-import { Toaster } from "@/components/ui/sonner";
+import AuthProvider from "@/features/auth/providers/auth-provider";
+import { ThemeProvider } from "@/shared/providers/theme-provider";
+import { Toaster } from "@/shared/ui/sonner";
 import {
     getSiteUrl,
     SITE_DESCRIPTION,
     SITE_KEYWORDS,
     SITE_NAME,
     SITE_TITLE_DEFAULT
-} from "@/lib/seo";
+} from "@/shared/lib/seo";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",

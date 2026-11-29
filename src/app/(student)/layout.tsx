@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { StudentLayoutShell } from "@/components/layout/portal-shells";
-import { PRIVATE_ROBOTS } from "@/lib/seo";
+import { StudentLayoutShell } from "@/features/portal/components/portal-shells";
+import { PRIVATE_ROBOTS } from "@/shared/lib/seo";
 
 export const metadata: Metadata = {
     title: "Student Portal",

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { AssignmentExamLayoutShell } from "@/components/layout/portal-shells";
-import { PRIVATE_ROBOTS } from "@/lib/seo";
+import { AssignmentExamLayoutShell } from "@/features/assignments/components/exam/assignment-exam-layout-shell";
+import { PRIVATE_ROBOTS } from "@/shared/lib/seo";
 
 export const metadata: Metadata = {
     title: "IELTS Practice & Assessment",

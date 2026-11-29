@@ -5,7 +5,7 @@ import {
     uploadAudioToCloudinary,
     uploadImageToCloudinary,
     uploadDocumentToCloudinary
-} from "@/lib/cloudinary";
+} from "@/shared/server/cloudinary";
 
 /**
  * @swagger

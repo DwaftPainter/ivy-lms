@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_DESCRIPTION, SITE_TITLE_DEFAULT } from "@/lib/seo";
+import { SITE_DESCRIPTION, SITE_TITLE_DEFAULT } from "@/shared/lib/seo";
 
 export const metadata: Metadata = {
     title: SITE_TITLE_DEFAULT,
