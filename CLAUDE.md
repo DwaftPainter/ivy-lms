@@ -46,32 +46,15 @@ pnpm dlx prisma db seed          # Run database seed
 
 ```
 src/
-├── app/
-│   ├── (admin)/          # Admin route group (RBAC protected)
-│   ├── (auth)/           # Auth pages (login, register) - redirects if authenticated
-│   ├── (student)/        # Student route group
-│   ├── teacher/          # Teacher route group
-│   └── api/              # API routes (RESTful)
-├── components/
-│   ├── ui/               # shadcn/ui components
-│   ├── layout/           # Layout components (sidebar, header)
-│   └── [feature]/         # Feature-specific components
-├── lib/
-│   ├── prisma.ts         # Extended Prisma client with bcrypt for passwords
-│   ├── api-fetch.ts      # Client-side fetch wrapper
-│   └── swagger.ts        # API documentation setup
-├── store/
-│   └── [feature].store.ts   # Zustand stores (auth.store.ts is primary)
-├── config/
-│   ├── message.ts        # Centralized user-facing messages
-│   ├── auth/role-map.ts  # Role-based redirect map
-│   └── [role]/side-bar-config.ts  # Navigation configs
-├── enums/                # Application enums
-├── types/                # Shared TypeScript types
-├── constants/            # App constants (MAX_ATTEMPT, etc.)
-├── providers/            # React context providers (AuthProvider with Auth0)
-└── generated/prisma/     # Generated Prisma client
+|-- app/          # Next.js routes, route layouts, metadata, and API handlers
+|-- features/     # Screens, components, stores, and tests owned by a feature
+|-- shared/       # UI primitives, hooks, HTTP helpers, and server infrastructure
+|-- assets/       # Assets imported from source
+|-- generated/    # Generated Prisma client
+`-- proxy.ts      # Entry point for role-based route access
 ```
+
+Keep Next.js entry points in `src/app`. Place feature screens, state and tests in their owning feature. Keep shared modules independent of feature modules.
 
 ### Authentication Flow
 
@@ -102,7 +85,7 @@ export const useAuthStore = create<AuthState>()(
 
 ### Database Patterns
 
-- Extended Prisma client with automatic password hashing in `src/lib/prisma.ts`
+- Extended Prisma client with automatic password hashing in `src/shared/server/prisma.ts`
 - Uses `@prisma/adapter-pg` for PostgreSQL connection
 - Enums defined in schema and imported from `@/generated/prisma/enums`
 - Schema uses soft delete patterns via `isActive` flags
@@ -123,7 +106,7 @@ Strict rules configured in `eslint.config.mjs`:
 
 ## Role-Based Routing
 
-After login, users are redirected based on role (see `src/config/auth/role-map.ts`):
+After login, users are redirected based on role (see `src/features/auth/config/role-map.ts`):
 - `ADMIN` → `/admin`
 - `TEACHER` → `/teacher`
 - `STUDENT` → `/dashboard` (inside `(student)` route group)

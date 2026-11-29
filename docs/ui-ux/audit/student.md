@@ -2,7 +2,7 @@
 
 ## Design language
 
-**Audited surface.** Student dashboard, courses, assignment list, extension and lesson detail, with fresh checks for the schedule and one enrolled lesson. The role layout governs navigation and supplies shared primitives. The Scheduler owns its FullCalendar adaptation. Explicit exceptions are the standalone assignment index and the documented Settings WIP route. [Student layout](../../../src/app/%28student%29/layout.tsx), [schedule owner](../../../src/components/extension/schedule-tab.tsx), [Phase 0 inventory](../route-inventory.md).
+**Audited surface.** Student dashboard, courses, assignment list, extension and lesson detail, with fresh checks for the schedule and one enrolled lesson. The role layout governs navigation and supplies shared primitives. The Scheduler owns its FullCalendar adaptation. Explicit exceptions are the standalone assignment index and the documented Settings WIP route. [Student layout](../../../src/app/%28student%29/layout.tsx), [schedule owner](../../../src/features/schedule/components/schedule-tab.tsx), [Phase 0 inventory](../route-inventory.md).
 
 ## Findings
 
