@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getErrorMessage } from "@/lib/api-fetch";
-import { prisma } from "@/lib/prisma";
+import { getErrorMessage } from "@/shared/api/api-fetch";
+import { prisma } from "@/shared/server/prisma";
 import type { Prisma } from "@/generated/prisma/client";
 import { StatusCodes } from "http-status-codes";
 import jwt from "jsonwebtoken";
-import type { AuthTokenPayload } from "@/types/common";
+import type { AuthTokenPayload } from "@/shared/types/common";
 import { SubmissionStatus } from "@/generated/prisma/enums";
 
 // GET /api/student/assignments - Get assignments for the logged-in student

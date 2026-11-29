@@ -1,11 +1,11 @@
 import jwt from "jsonwebtoken";
-import { ROLE, AUTH_PROVIDER } from "@/enums";
-import { prisma } from "@/lib/prisma";
+import { ROLE, AUTH_PROVIDER } from "@/features/auth/types";
+import { prisma } from "@/shared/server/prisma";
 import { NextResponse } from "next/server";
 import { StatusCodes } from "http-status-codes";
-import { MESSAGES } from "@/config/message";
+import { MESSAGES } from "@/shared/config/message";
 import { omit } from "lodash";
-import { redirectMap } from "@/config/auth/role-map";
+import { redirectMap } from "@/features/auth/config/role-map";
 
 /**
  * @swagger

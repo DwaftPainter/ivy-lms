@@ -2,7 +2,7 @@
 
 ## Design language
 
-**Audited surface.** Login, registration and direct callback. The shared Auth layout supplies the IVY mark, credential and Google options, and the large-screen brand aside. Input, Button and Form supply shared control behavior. Documented decisions are the existing authentication options and the shared semantic roles. Explicit exceptions are limited to the desktop Auth aside and callback layout in their owning files. [Auth layout](../../../src/app/%28auth%29/layout.tsx), [form primitive](../../../src/components/ui/form.tsx), [design contract](../../../DESIGN.md).
+**Audited surface.** Login, registration and direct callback. The shared Auth layout supplies the IVY mark, credential and Google options, and the large-screen brand aside. Input, Button and Form supply shared control behavior. Documented decisions are the existing authentication options and the shared semantic roles. Explicit exceptions are limited to the desktop Auth aside and callback layout in their owning files. [Auth layout](../../../src/app/%28auth%29/layout.tsx), [form primitive](../../../src/shared/ui/form.tsx), [design contract](../../../DESIGN.md).
 
 ## Findings
 

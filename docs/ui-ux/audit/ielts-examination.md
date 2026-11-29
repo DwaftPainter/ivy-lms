@@ -2,7 +2,7 @@
 
 ## Design language
 
-**Audited surface.** Writing attempt navigation and submitted presentation. The dedicated exam layout owns its sticky toolbar and submission confirmation. Response and question components own per-skill presentation, and the shared footer controls question sequence. This route deliberately uses a dedicated shell. [Exam layout](../../../src/app/assignments/%5Bid%5D/layout.tsx), [navigation footer](../../../src/components/assignment/BottomNavigation.tsx), [route inventory](../route-inventory.md).
+**Audited surface.** Writing attempt navigation and submitted presentation. The dedicated exam layout owns its sticky toolbar and submission confirmation. Response and question components own per-skill presentation, and the shared footer controls question sequence. This route deliberately uses a dedicated shell. [Exam layout](../../../src/app/assignments/%5Bid%5D/layout.tsx), [navigation footer](../../../src/features/assignments/components/exam/bottom-navigation.tsx), [route inventory](../route-inventory.md).
 
 ## Findings
 

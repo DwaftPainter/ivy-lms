@@ -1,7 +1,7 @@
-import { redirectMap } from "@/config/auth/role-map";
-import { MESSAGES } from "@/config/message";
-import { AUTH_PROVIDER, ROLE } from "@/enums";
-import { prisma } from "@/lib/prisma";
+import { redirectMap } from "@/features/auth/config/role-map";
+import { MESSAGES } from "@/shared/config/message";
+import { AUTH_PROVIDER, ROLE } from "@/features/auth/types";
+import { prisma } from "@/shared/server/prisma";
 import { StatusCodes } from "http-status-codes";
 import jwt from "jsonwebtoken";
 import { omit } from "lodash";

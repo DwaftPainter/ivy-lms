@@ -2,13 +2,13 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { NextResponse } from "next/server";
 import { omit } from "lodash";
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/shared/server/prisma";
 import { StatusCodes } from "http-status-codes";
-import { AUTH_PROVIDER } from "@/enums";
-import { MESSAGES } from "@/config/message";
+import { AUTH_PROVIDER } from "@/features/auth/types";
+import { MESSAGES } from "@/shared/config/message";
 import { UserStatus } from "@/generated/prisma/enums";
-import { MAX_ATTEMPT } from "@/constants";
-import { redirectMap } from "@/config/auth/role-map";
+import { MAX_ATTEMPT } from "@/features/auth/constants";
+import { redirectMap } from "@/features/auth/config/role-map";
 
 export async function POST(req: Request) {
     try {

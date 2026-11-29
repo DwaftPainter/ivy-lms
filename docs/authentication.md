@@ -166,7 +166,7 @@ STUDENT
 After login, users are redirected based on role:
 
 ```typescript
-// src/config/auth/role-map.ts
+// src/features/auth/config/role-map.ts
 export const redirectMap = {
   ADMIN: '/admin',
   TEACHER: '/teacher',
@@ -218,7 +218,7 @@ const isValid = await bcrypt.compare(password, hashedPassword);
 ### Auth Store (Zustand)
 
 ```typescript
-// src/store/auth.store.ts
+// src/features/auth/store/auth.store.ts
 interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
@@ -316,7 +316,7 @@ export async function GET(request: Request) {
 ### Configuration
 
 ```typescript
-// src/providers/AuthProvider.tsx
+// src/features/auth/providers/auth-provider.tsx
 import { Auth0Provider } from '@auth0/auth0-react';
 
 export function AuthProvider({ children }) {

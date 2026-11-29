@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getErrorMessage } from "@/lib/api-fetch";
-import { prisma } from "@/lib/prisma";
+import { getErrorMessage } from "@/shared/api/api-fetch";
+import { prisma } from "@/shared/server/prisma";
 import { StatusCodes } from "http-status-codes";
-import { MESSAGES } from "@/config/message";
+import { MESSAGES } from "@/shared/config/message";
 import jwt from "jsonwebtoken";
-import type { AuthTokenPayload } from "@/types/common";
+import type { AuthTokenPayload } from "@/shared/types/common";
 
 // POST /api/student/assignments/[id]/request-regrade - Request teacher regrade
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {

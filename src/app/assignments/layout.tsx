@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { PRIVATE_ROBOTS } from "@/lib/seo";
+import { PRIVATE_ROBOTS } from "@/shared/lib/seo";
 
 export const metadata: Metadata = {
     title: "Assignments",

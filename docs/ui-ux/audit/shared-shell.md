@@ -2,7 +2,7 @@
 
 ## Design language
 
-**Audited surface.** Student, Teacher and Admin role headers and the mobile Sidebar Sheet. The app sidebar and header are shared owners. Each role supplies its own destination config. The mobile Sheet and desktop icon-collapsible sidebar are explicit branches. Exam navigation and Swagger have separate shells. [Header](../../../src/components/layout/main-header.tsx), [app sidebar](../../../src/components/layout/app-sidebar.tsx), [sidebar primitive](../../../src/components/ui/sidebar.tsx), [layout inventory](../route-inventory.md#layouts-and-navigation).
+**Audited surface.** Student, Teacher and Admin role headers and the mobile Sidebar Sheet. The app sidebar and header are shared owners. Each role supplies its own destination config. The mobile Sheet and desktop icon-collapsible sidebar are explicit branches. Exam navigation and Swagger have separate shells. [Header](../../../src/features/portal/components/main-header.tsx), [app sidebar](../../../src/features/portal/components/app-sidebar.tsx), [sidebar primitive](../../../src/shared/ui/sidebar.tsx), [layout inventory](../route-inventory.md#layouts-and-navigation).
 
 ## Findings
 

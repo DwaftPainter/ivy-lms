@@ -116,69 +116,21 @@ IVY LMS follows a modern full-stack architecture using Next.js App Router with a
 ## Project Structure
 
 ```
-ivy-lms/
-│
-├── src/
-│   ├── app/                    # Next.js App Router
-│   │   ├── (admin)/            # Admin route group (RBAC protected)
-│   │   │   ├── dashboard/
-│   │   │   ├── courses/
-│   │   │   └── users/
-│   │   ├── (auth)/             # Auth pages (public, redirects if authenticated)
-│   │   │   ├── login/
-│   │   │   └── register/
-│   │   ├── (student)/          # Student route group
-│   │   │   └── dashboard/
-│   │   ├── teacher/            # Teacher route group
-│   │   │   ├── dashboard/
-│   │   │   ├── assignments/
-│   │   │   └── grade/
-│   │   ├── api/                # REST API routes
-│   │   ├── assignments/        # Public assignment routes
-│   │   ├── layout.tsx          # Root layout
-│   │   ├── page.tsx            # Landing page
-│   │   └── globals.css         # Global styles
-│   │
-│   ├── components/             # React components
-│   │   ├── ui/                 # shadcn/ui components
-│   │   ├── layout/             # Layout components (sidebar, header)
-│   │   ├── assignment/         # Assignment-specific components
-│   │   ├── grading/            # Grading components
-│   │   └── [feature]/          # Other feature components
-│   │
-│   ├── lib/                    # Utility libraries
-│   │   ├── prisma.ts           # Extended Prisma client
-│   │   ├── api-fetch.ts        # Client-side fetch wrapper
-│   │   └── swagger.ts          # API documentation setup
-│   │
-│   ├── store/                  # Zustand stores
-│   │   ├── auth.store.ts
-│   │   └── assignment-session.store.ts
-│   │
-│   ├── config/                 # Configuration files
-│   │   ├── message.ts          # User-facing messages
-│   │   ├── auth/role-map.ts   # Role-based redirects
-│   │   └── [role]/side-bar-config.ts  # Navigation configs
-│   │
-│   ├── hooks/                  # Custom React hooks
-│   ├── enums/                  # Application enums
-│   ├── types/                  # TypeScript type definitions
-│   ├── constants/              # App constants
-│   ├── providers/              # React context providers
-│   └── generated/prisma/       # Generated Prisma client
-│
-├── prisma/
-│   ├── schema.prisma          # Database schema
-│   ├── migrations/             # Database migrations
-│   └── seed.ts                # Seed data
-│
-├── public/                     # Static assets
-├── docs/                       # Documentation
-├── .env                        # Environment variables
-├── next.config.ts             # Next.js configuration
-├── tailwind.config.ts         # Tailwind CSS configuration
-├── eslint.config.mjs          # ESLint configuration
-└── package.json               # Dependencies
+src/
+|-- app/
+|   |-- (auth)/, (student)/, (admin)/, teacher/, assignments/
+|   `-- api/
+|-- features/
+|   |-- auth/, portal/, admin/, student-dashboard/, teacher-dashboard/
+|   |-- courses/, lessons/, schedule/, notifications/, ivy-agent/
+|   `-- assignments/, assignment-builder/, grading/
+|-- shared/
+|   |-- ui/, hooks/, providers/
+|   |-- api/, config/, lib/, types/, utils/
+|   `-- server/
+|-- assets/
+|-- generated/prisma/
+`-- proxy.ts
 ```
 
 ---
@@ -198,11 +150,11 @@ Next.js App Router route groups for organizing related routes:
 
 ### 2. Component Architecture
 
-Components are organized by function:
+Feature screens own UI composition and live alongside their components, stores and tests in `src/features/<feature>/`. Business page entries in `src/app/` delegate to these screens. Route layouts, metadata and HTTP handlers live in `src/app/`.
 
-- **UI Components** (`components/ui/*`) - Reusable, unstyled primitives
-- **Layout Components** (`components/layout/*`) - Page structure
-- **Feature Components** (`components/[feature]/*`) - Domain-specific
+`src/shared/` contains reusable primitives, framework helpers, the HTTP client and server infrastructure. Shared modules stay independent of feature modules. Features can import shared modules or import the specific module they need from another feature.
+
+The overall structure follows [Next.js Core](https://github.com/DwaftPainter/nextjs-core).
 
 ### 3. State Management
 
@@ -236,7 +188,7 @@ interface ApiResponse<T> {
 Extended Prisma client with middleware:
 
 ```typescript
-// src/lib/prisma.ts
+// src/shared/server/prisma.ts
 const prisma = new PrismaClient({...})
     .$extends({
         model: {
@@ -292,7 +244,7 @@ After login, users are redirected based on role:
 | TEACHER | `/teacher` |
 | STUDENT | `/dashboard` |
 
-Configured in `src/config/auth/role-map.ts`.
+Configured in `src/features/auth/config/role-map.ts`.
 
 ---
 

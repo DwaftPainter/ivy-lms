@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/shared/server/prisma";
 import { Prisma } from "@/generated/prisma/client";
 import { StatusCodes } from "http-status-codes";
-import { MESSAGES } from "@/config/message";
+import { MESSAGES } from "@/shared/config/message";
 import jwt from "jsonwebtoken";
-import type { AuthTokenPayload } from "@/types/common";
+import type { AuthTokenPayload } from "@/shared/types/common";
 import { SubmissionStatus, IeltsSkill } from "@/generated/prisma/enums";
-import { gradeWithOllama, AIGradingResult } from "@/lib/ai-grading";
+import { gradeWithOllama, AIGradingResult } from "@/features/grading/server/ai-grading";
 
 // GET /api/student/assignments/[id] - Get assignment details
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {

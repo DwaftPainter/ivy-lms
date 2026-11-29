@@ -1,4 +1,4 @@
-import { getApiDocs } from '@/lib/swagger';
+import { getApiDocs } from '@/shared/server/swagger';
 import ReactSwagger from './react-swagger';
 
 export default async function IndexPage() {

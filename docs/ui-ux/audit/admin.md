@@ -2,7 +2,7 @@
 
 ## Design language
 
-**Audited surface.** Admin dashboard shell and Create New Course task. The role layout supplies the shared sidebar/header; management cards launch local dialogs using Radix primitives and existing inputs. Swagger intentionally sits outside the Admin layout, with its own styling and route protection. [Admin layout](../../../src/app/%28admin%29/admin/layout.tsx), [course management](../../../src/components/admin/course-management.tsx), [course dialog](../../../src/components/admin/course-dialog.tsx), [route inventory](../route-inventory.md).
+**Audited surface.** Admin dashboard shell and Create New Course task. The role layout supplies the shared sidebar/header; management cards launch local dialogs using Radix primitives and existing inputs. Swagger intentionally sits outside the Admin layout, with its own styling and route protection. [Admin layout](../../../src/app/%28admin%29/admin/layout.tsx), [course management](../../../src/features/admin/components/course-management.tsx), [course dialog](../../../src/features/admin/components/course-dialog.tsx), [route inventory](../route-inventory.md).
 
 ## Findings
 
