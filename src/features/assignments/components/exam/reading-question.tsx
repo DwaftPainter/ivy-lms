@@ -131,7 +131,7 @@ export function ReadingQuestion({ question, answer, onAnswerChange, questionNumb
     };
 
     return (
-        <Card className="border-border">
+        <Card className="border-border shadow-md dark:shadow-lg">
             <CardHeader className="pb-3">
                 <div className="flex items-start justify-between gap-4">
                     <div className="flex-1">
